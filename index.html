@@ -74,11 +74,11 @@ h2{font-size:17px;margin:18px 0 8px}h2 small{font-size:13px;font-weight:400;colo
 .seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .note2{border-left:4px solid var(--blue);background:#eef3ff;border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.5}.note2 b{display:block;color:var(--blue);font-size:14.5px}.note2 button{margin-top:6px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;padding:6px 12px;cursor:pointer}
 .lcg{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:4px;font-size:13.5px}.lcg span{color:var(--mut);margin-right:6px;font-size:12.5px}
-.rvb{display:inline-block;vertical-align:middle;font-size:12.5px;font-weight:700;color:var(--blue);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px;text-decoration:none;white-space:nowrap}.rvb:hover{border-color:var(--blue)}
+.rvb{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 2px;font-size:15.5px;font-weight:800;color:#fff;background:var(--blue);border:0;border-radius:10px;padding:10px 14px;text-decoration:none;white-space:nowrap}.rvb:hover{filter:brightness(1.08)}
 .bl{padding:4px 0;border-top:1px dashed var(--line)}.bl:first-of-type{border-top:0}.bl span{color:var(--mut);font-size:13px}
 .mv summary{cursor:pointer;list-style:none}.mv summary::-webkit-details-marker{display:none}.mv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}.mv th{color:var(--mut);font-weight:400;text-align:left;border-bottom:1px solid var(--line);padding:3px 2px}.mv td{padding:3px 2px;border-bottom:1px dashed var(--line);vertical-align:top}.mv td:not(:nth-child(2)),.mv th{white-space:nowrap}.mv td:nth-child(2){padding:3px 6px}
 .cost{padding:2px 0 14px}.sh .mock,.costh .mock{color:var(--red);font-weight:800;font-size:13px}h2.costh{color:var(--ink);font-size:16px;margin:18px 0 4px}.dealk{font-size:13.5px;color:var(--mut);margin:4px 0 0}.dealk b{color:var(--ink)}.cost .dealin em{flex-basis:100%;font-style:normal;font-size:12.5px;color:#b7791f;font-weight:700}.cnote{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.6}
-.cost .dealin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px;font-size:13.5px;color:var(--mut)}.cost .dealin input{flex:1;min-width:120px;max-width:220px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font-size:15px;font-weight:700;text-align:right;color:var(--ink)}.cost .dealin small{flex-basis:100%;font-size:12px}
+.cost .dmode{display:flex;gap:4px;margin:0 0 8px}.dmode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;font-weight:800;font-size:14px;cursor:pointer;color:var(--mut)}.dmode button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.dealin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px;font-size:13.5px;color:var(--mut)}.cost .dealin input{flex:1;min-width:120px;max-width:220px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font-size:15px;font-weight:700;text-align:right;color:var(--ink)}.cost .dealin small{flex-basis:100%;font-size:12px}
 .crow{display:grid;grid-template-columns:104px 1fr;column-gap:8px;padding:6px 0;border-top:1px dashed var(--line);align-items:baseline}.crow span{color:var(--mut);font-size:13.5px}.crow b{font-size:17px}.crow small{grid-column:2;color:var(--mut);font-size:12px;line-height:1.5}
 #wxNote{overflow:hidden}#wxNote .wxm{float:right;width:54px;margin:-4px 0 0 8px}#wxNote .wxm .msc{width:54px;height:auto}
 .mscbox{text-align:center;padding:14px 12px 16px}.mscs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:4px}.msc{width:92px;height:auto}.mscs .msc:last-child{width:76px}
@@ -115,7 +115,7 @@ h2{font-size:17px;margin:18px 0 8px}h2 small{font-size:13px;font-weight:400;colo
 .gbub{position:fixed;z-index:4000;background:#17203a;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25)}.gbub b{display:block;color:#ffd84d;margin-bottom:2px}
 .qrpop{position:absolute;z-index:2500;right:18px;top:64px;width:230px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);text-align:center;font-size:13px}.qrpop[hidden]{display:none}.qrpop #qrImg{width:180px;height:180px;margin:0 auto 8px}.qrpop #qrImg svg,.qrpop #qrImg img{width:180px;height:180px;display:block}.qrpop b{display:block;font-size:14px}.qrpop span{display:block;color:var(--mut);font-size:12px;margin-top:3px;word-break:keep-all}.qrpop #qrX{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;color:var(--mut);cursor:pointer}
 @media(max-width:860px) and (orientation:portrait){#bQR{display:none!important}}
-.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.tbtn{display:flex;gap:6px;flex-wrap:wrap}.tbtn button{border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}.tbtn .tlink{border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}.tbtn b{font-size:16px}.tbtn button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.tbtn{display:flex;gap:6px;flex-wrap:wrap}.tbtn button{border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}.tbtn .tlink{border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}.tbtn b{font-size:16px}.tbtn .tlink{border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;white-space:nowrap}.tbtn button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bigtext .side{zoom:1.2}.bigtext .gbub{font-size:16px}
 .parts small{color:var(--mut);font-size:11px}
 .splab small{font-weight:400;color:var(--mut)}
@@ -124,7 +124,7 @@ h2{font-size:17px;margin:18px 0 8px}h2 small{font-size:13px;font-weight:400;colo
 .idpop .leaflet-popup-content{margin:10px 12px;font-size:14px;line-height:1.45}.idpop span{display:block;color:var(--mut);font-size:12px}.idpop b{display:block;margin-bottom:4px}.idpop small{color:var(--red)}
 .faq h4{margin:12px 0 2px;font-size:14.5px}.faq p{margin:0;font-size:14px;color:var(--mut)}.faq summary{cursor:pointer}
 .road{font-size:13.5px;color:var(--ink);margin-top:1px}
-.nokey .nkwhy{margin:6px 0 0;font-size:13px;color:#b42318;word-break:keep-all}.nokey{position:absolute;z-index:600;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,420px);background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.6;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}.nokey b{display:block;font-size:18px;margin-bottom:4px}.nokey a{display:block;margin:8px 0;padding:10px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.nokey small{color:var(--mut)}
+.nokey .nkb{display:inline;font-size:inherit;margin:0;color:#b42318}.nokey .nkwhy{margin:6px 0 0;font-size:13px;color:#b42318;word-break:keep-all}.nokey{position:absolute;z-index:600;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,420px);background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.6;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}.nokey b{display:block;font-size:18px;margin-bottom:4px}.nokey a{display:block;margin:8px 0;padding:10px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.nokey small{color:var(--mut)}
 .app{transition:grid-template-columns .25s}.sidetog{position:absolute;z-index:560;right:0;top:50%;transform:translateY(-50%);width:26px;height:64px;border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:#fff;color:var(--ink);font-size:22px;font-weight:900;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.12)}
 body.sideoff .app{grid-template-columns:minmax(0,1fr) 0}body.sideoff .side{visibility:hidden;padding:0;border:0}
 @media(max-width:860px) and (orientation:portrait){.sidetog{display:none}}
@@ -227,6 +227,7 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
 @media(orientation:landscape) and (max-width:1000px){.search{right:58px}.app{grid-template-columns:minmax(0,1fr) 360px}.wtabs{width:360px!important}.wtabs button{font-size:12.5px}}
 /* 휴대폰 가로 (화면 높이가 낮을 때) : 오른쪽 칸을 좁히고 글자를 조금 작게, 지도 버튼은 두 줄로 작게 → 지도를 넓게 */
 @media(orientation:landscape) and (max-height:520px){
+  .wtabs .en{display:none}   /* 좁은 가로 탭 : Tour 글자가 옆 탭에 겹쳐서 뺌 */
   .app{grid-template-columns:minmax(0,1fr) min(264px,33vw)}.wtabs{width:min(264px,33vw)!important;height:34px!important;padding:0 4px!important}.wtabs button{font-size:11.5px!important;height:28px!important;padding:0 3px!important}
   .side{zoom:.78;padding-top:50px!important}.bigtext .side{zoom:1}
   .search{top:calc(8px + env(safe-area-inset-top));left:8px;right:auto;width:min(360px,calc(100% - 150px))}.search input{height:36px;font-size:13.5px}.search button{height:36px;padding:0 10px}
@@ -239,13 +240,22 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
   .legend{font-size:11px}
 }
 .rot{position:fixed;z-index:1400;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(23,32,58,.94);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;display:flex;gap:10px;align-items:center}.rot button{border:0;background:none;color:#fff;font-size:16px;padding:0;cursor:pointer}
+.en{font-weight:600;font-size:.78em;opacity:.7;margin-left:3px;letter-spacing:.01em}#gpBox{position:absolute;z-index:900;left:50%;bottom:64px;transform:translateX(-50%);background:#fff;border:2px solid #d7262b;border-radius:12px;padding:10px 40px 10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center;max-width:calc(100% - 24px)}#gpBox[hidden]{display:none}#gpBox span{display:block;font-size:12.5px;color:var(--mut);font-weight:700}#gpBox b{display:block;white-space:nowrap;font-size:26px;letter-spacing:1px;color:#d7262b;margin:2px 0}#gpBox small{display:block;font-size:12px;color:var(--mut)}#gpBox .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--mut)}
+@media(max-width:860px) and (orientation:portrait){#gpBox{bottom:calc(232px + env(safe-area-inset-bottom));z-index:1300;width:max-content}}
+.gpl{color:#b3141b;font-size:11.5px;font-weight:800;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;transform:translate(-50%,-50%);pointer-events:none}.gpl.big{font-size:20px}
+.gpbig{margin:6px auto 10px;padding:8px 10px;border:2px solid #d7262b;border-radius:10px;max-width:280px}.gpbig span{display:block;font-size:12px;color:var(--mut);font-weight:700}.gpbig b{display:block;font-size:24px;color:#d7262b;letter-spacing:1px;white-space:nowrap}.gpbig small{display:block;font-size:12px;color:var(--mut)}
+.mscs .msc[aria-label*='구구'],.mscs .msc[aria-label*='순찰']{width:88px}
+.gpact{display:flex;gap:6px;justify-content:center;margin-top:6px}.gpact button,.gpact a{font:inherit;font-size:13px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;text-decoration:none}.gpact button[disabled]{color:#1f7a3a;border-color:#9ad3a9}
+.fab.gpfab{border:2px solid #d7262b;color:#d7262b}.fab.gpfab[aria-pressed=true]{background:#d7262b;color:#fff}
+.nkpc{font-size:12.5px;color:var(--mut);text-align:left;margin:8px 0 4px;line-height:1.6}.nkpc b{display:block;color:var(--ink)}
+@media (pointer:fine){.gpact{display:none!important}}   /* 지점번호 수첩은 휴대폰에서만 (PC에 저장해 봐야 산에 들고 갈 수 없음) */
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9c8ced2a-d293-4dd0-8ed5-8567ce93b139"></script>
 <script>window.__MOB=()=>matchMedia('(max-width:860px) and (orientation:portrait)').matches;window.__T=(n,d)=>{try{if(window.umami)umami.track(n,d)}catch(e){}}</script>
 </head>
 <body>
-<nav class="mtabs" aria-label="화면 고르기"><a href="./" aria-current="page">🗺️<span>내 땅</span></a><a href="apt.html" id="mtApt">🏢<span>아파트</span></a><a href="tour.html" id="mtTour">🧭<span>관광</span></a><a href="life.html" id="mtLife">🏘️<span>생활</span></a></nav>
-<div class="wtabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-v="land" aria-selected="true">🗺️ 내 땅</button><button type="button" role="tab" data-v="apt" aria-selected="false">🏢 아파트</button><button type="button" role="tab" data-v="tour" aria-selected="false">🧭 관광</button><button type="button" role="tab" data-v="life" aria-selected="false">🏘️ 생활</button></div>
+<nav class="mtabs" aria-label="화면 고르기"><a href="./" aria-current="page">🗺️<span>내 땅</span></a><a href="apt.html" id="mtApt">🏢<span>아파트</span></a><a href="tour.html" id="mtTour">🧭<span>관광 <small class="en">Tour</small></span></a><a href="life.html" id="mtLife">🏘️<span>생활</span></a></nav>
+<div class="wtabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-v="land" aria-selected="true">🗺️ 내 땅</button><button type="button" role="tab" data-v="apt" aria-selected="false">🏢 아파트</button><button type="button" role="tab" data-v="tour" aria-selected="false">🧭 관광 <small class="en">Tour</small></button><button type="button" role="tab" data-v="life" aria-selected="false">🏘️ 생활</button></div>
 <iframe class="wview" id="vApt" title="아파트 거래" hidden></iframe><iframe class="wview" id="vTour" title="관광" hidden></iframe><iframe class="wview" id="vLife" title="생활" hidden></iframe>
 <div class="sticky" id="stk"><span id="stkK">경계복원측량</span><b id="stkV">-</b></div>
 <div class="app">
@@ -263,6 +273,7 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
     <div class="tip" id="tip">지도를 확대해서 내 땅을 눌러 주세요</div>
     <div class="legend" id="legend" hidden></div>
     <div class="fabs">
+      <button class="fab alt ov gpfab" id="bGp" type="button" aria-pressed="false">국가지점번호</button>
       <button class="fab alt ov" id="bUse" type="button" aria-pressed="false">용도지역</button>
       <button class="fab alt ov" id="bPlan" type="button" aria-pressed="false">도시계획</button>
       <button class="fab alt ov" id="bJibun" type="button" aria-pressed="false">지번</button>
@@ -275,8 +286,8 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
   </div>
   <div class="side" id="side">
     <div class="sheethd" id="sheetHd"><div class="grab"></div><div class="shrow"><b id="shTitle">지도에서 내 땅을 콕 눌러 보세요</b><span id="shFee"></span></div></div>
-    <div class="toprow"><h1>내땅 보이소</h1><div class="tbtn"><button type="button" id="bBig" aria-pressed="false">가<b>가</b> 큰 글씨</button><button type="button" id="bInst" hidden>📲 홈 화면에 추가</button><button type="button" id="bQR" title="휴대폰으로 이어 보기">📱 휴대폰으로</button></div></div>
-    <nav class="tabs" aria-label="화면 고르기"><a href="./" aria-current="page">내 땅</a><a href="apt.html">아파트</a><a id="tlTour" href="tour.html">관광</a></nav>
+    <div class="toprow"><h1>내땅 보이소</h1><div class="tbtn"><button type="button" id="bBig" aria-pressed="false">가<b>가</b> 큰 글씨</button><button type="button" id="bInst" hidden>📲 홈 화면에 추가</button><button type="button" id="bQR" title="휴대폰으로 이어 보기">📱 휴대폰으로</button><a href="guide.html" id="bGuide" class="tlink" title="모든 기능 한눈에 보기">📖 전체 메뉴</a></div></div>
+    <nav class="tabs" aria-label="화면 고르기"><a href="./" aria-current="page">내 땅</a><a href="apt.html">아파트</a><a id="tlTour" href="tour.html">관광 <small class="en">Tour</small></a></nav>
     <div class="qrpop" id="qrPop" hidden><div id="qrImg"></div><b id="qrT">휴대폰 카메라로 찍어 보세요</b><span id="qrS"></span><button type="button" id="qrX" aria-label="닫기">✕</button></div>
     <p class="sub">지도에서 내 땅을 콕 누르면 공시지가·용도지역부터 측량 수수료, 신청하는 곳까지 알려 드려요.</p>
     <div class="warn"><b>지도의 선은 참고용이에요 <button type="button" class="qm" data-g="cad" aria-label="연속지적도 설명">?</button></b>지도에 보이는 선은 연속지적도로, 법적 효력이 있는 지적도가 아니에요. 실제 경계는 지적측량을 해야 정확히 알 수 있어요.</div>
@@ -286,7 +297,7 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
     <div class="infobox" id="landInfo"></div>
     <div class="vsl" id="vsLine" hidden></div>
 
-    <div class="sh d" id="secDeal"><h2>실거래</h2><span>아파트 실거래·땅값 변동률·중개보수</span></div>
+    <div class="sh d" id="secDeal"><h2>실거래</h2><span>아파트 실거래·땅값 변동률·중개보수(매매·전월세)</span></div>
     <div class="infobox" id="dealInfo"></div>
     <div id="costBox"></div>
 
@@ -372,7 +383,7 @@ function unit(k,l,a,reg){reg=reg||S.region;const key=k+(l==='수치'?'_s':'_d'),
  return r1000(raw)}
 const KINDS=[
  {k:'bound',n:'경계복원측량',q:'이웃 땅과 경계가 어디인지',
-  next:['측량하는 날 현장에 나가 경계점 위치를 함께 확인해요.','복원한 경계점에 경계점표지(말뚝)를 박아요. 표지 값은 따로예요.','측량 결과에 다툼이 있으면 시·도에 지적측량 적부심사를 청구할 수 있어요.']},
+  next:['측량하는 날 현장에 나가 경계점 위치를 함께 확인해요.','복원한 경계점에 경계점표지(말뚝)를 박아요. 표지 값은 따로예요.']},
  {k:'split',n:'분할측량',q:'땅을 나눠 팔거나 상속',
   next:['측량 전에 건축허가 및 토지분할 허가 대상인지 시·군·구에 먼저 문의하세요.','측량성과도를 받아 시·군·구에 토지분할 신청을 해요.','지적공부가 정리되면 등기소에서 분필 등기를 해요.']},
  {k:'stat',n:'지적현황측량',q:'건물·담장이 내 땅 안에 있는지',
@@ -396,8 +407,9 @@ const GLOSS={
  pyo:['경계점표지','측량으로 찾은 경계점에 박는 말뚝이에요. 수수료와 별도로 표지 값을 내요.'],
  use:['용도지역','국토계획법에 따라 땅을 주거·상업·공업·녹지·관리·농림 등으로 나눈 것이에요. 지을 수 있는 건물이 달라져요.'],
  cad:['연속지적도','지적도를 이어 붙여 지도에 겹친 참고 자료예요. 법적 효력이 없어서 실제 경계는 측량으로 확인해요.'],
+ gp:['국가지점번호','건물이 없는 산·들·바다에서도 위치를 알릴 수 있게 전국을 가로세로 10m 격자로 나눠 붙인 번호예요. 글자 2개와 숫자 8자리로 되어 있어요. 번호판이 없는 곳도 같은 규칙으로 번호가 정해져 있어서, 이 번호로 119 등에 위치를 알릴 수 있어요. 여기 번호는 지도 좌표로 계산한 값이에요.'],
  own:['소유 구분','개인·국유지·도유지·시군유지·법인처럼 누가 가진 땅인지 종류만 보여 줘요. 소유자 이름은 개인정보라서 보여 주지 않아요. 국·공유지는 관리하는 기관이 측량을 신청해요.'],
- lc:['토지 특성','시·군·구가 매년 공시지가를 정하려고 땅마다 조사하는 내용이에요. 도로 접면은 땅이 얼마나 넓은 길에 붙어 있는지(광대로·중로·소로·세로), 맹지는 길에 붙어 있지 않은 땅이에요.'],
+ 
  daejang:['토지대장·임야대장','땅의 지번·지목·면적을 적은 공적 장부예요. 지번 앞에 \'산\'이 붙으면 임야대장에 있는 땅이에요.']};
 const py=a=>Math.round((+a||0)/3.3058).toLocaleString();
 const qm=k=>`<button type="button" class="qm" data-g="${k}" aria-label="${GLOSS[k][0]} 설명">?</button>`;
@@ -416,9 +428,7 @@ $('kinds').onclick=e=>{const b=e.target.closest('button');if(b){S.kind=b.dataset
 // ---------- 건물 정보 · 토지 이동 연혁 (브이월드 국가중점데이터, 공개 정보)
 const pickF=(o,res)=>{for(const re of res){const k=Object.keys(o).find(k=>re.test(k)&&o[k]!==''&&o[k]!=null);if(k)return o[k]}return ''};
 const ymd=v=>{v=String(v||'').replace(/[^0-9]/g,'');return v.length>=8?`${v.slice(0,4)}.${v.slice(4,6)}.${v.slice(6,8)}`:v.length>=6?`${v.slice(0,4)}.${v.slice(4,6)}`:v.length===4?v:''};
-function lcHTML(c){const it=(k,v,warn)=>v&&!/^지정되지\s*않음$/.test(v)?`<div><span>${k}</span><b${warn?' style="color:var(--red)"':''}>${esc(v)}</b></div>`:'';
-  return `<div class="hist lc"><div class="hh2"><b>토지 특성</b><span class="hint">${c.year?esc(c.year)+'년 ':''}토지특성조사 기준 ${qm('lc')}</span></div><div class="lcg">
-  ${it('이용 상황',c.use)}${it('도로 접면',c.road,/맹지/.test(c.road))}${it('지형 높이',c.hg)}${it('지형 모양',c.frm)}</div>${/맹지/.test(c.road)?'<div class="hint" style="color:var(--red)">맹지 : 도로에 붙어 있지 않은 땅이에요. 건축 허가가 어려울 수 있어요.</div>':''}</div>`}
+// (토지 특성 칸은 뺐음)
 // ---------- 아파트 실거래가 (GitHub Actions가 매달 모아 둔 data/apt/시군구.json) — 공개 (끄려면 ?apt=0)
 const APT_ON=!/[?&]apt=0/.test(location.search),APT_CACHE={};
 const eok=m=>{m=+m;const e=Math.floor(m/10000),r=m%10000;return (e?e+'억':'')+(r?(e?' ':'')+r.toLocaleString()+'만':'')+'원'};
@@ -481,7 +491,7 @@ function bldHTML(b){const one=x=>`<div class="bl"><b>${esc(x.name||x.use||'건�
   return `<div class="hist"><div class="hh2"><b>건물${b.length>1?' '+b.length+'동':''}</b><span class="hint">${b[0].g?'브이월드 건물정보 기준':'건축물대장 기준'}</span></div>`+b.slice(0,5).map(one).join('')+
   (b.length>5?`<details class="bmore"><summary class="hint" style="cursor:pointer;color:var(--blue);margin-top:6px">나머지 ${b.length-5}동 더 보기</summary>${b.slice(5,60).map(one).join('')}${b.length>60?`<div class="hint">외 ${b.length-60}동</div>`:''}</details>`:'')+`</div>`}
 function mvHTML(m){const rows=m.map(x=>`<tr><td>${esc(x.d||'-')}</td><td>${esc(x.why)}</td><td>${esc(x.jm||'')}</td><td style="text-align:right">${x.ar?(+x.ar).toLocaleString()+'㎡':''}</td></tr>`);
-  return `<details class="hist mv"${m.length<=4?' open':''}><summary class="hh2"><b>토지 이동 연혁</b><span class="hint">${m.length}건 · 최근 ${esc(m[0].d?m[0].d+' ':'')}${esc(m[0].why)}</span></summary>
+  return `<details class="hist mv" open><summary class="hh2"><b>토지 이동 연혁</b><span class="hint">${m.length}건 · 최근 ${esc(m[0].d?m[0].d+' ':'')}${esc(m[0].why)}</span></summary>
   <table><thead><tr><th>날짜</th><th>사유</th><th>지목</th><th style="text-align:right">면적</th></tr></thead><tbody>${rows.join('')}</tbody></table></details>`}
 const firstArr=o=>{if(Array.isArray(o))return o.length&&typeof o[0]==='object'?o:null;if(o&&typeof o==='object')for(const k in o){const r=firstArr(o[k]);if(r)return r}return null};
 const API_BLD=['getBuildingUse','getBuildingAge'],API_MV=['getLandMoveAttr'],API_LC=['getLandCharacteristics','getLandCharacteristicsAttr'];
@@ -493,7 +503,8 @@ async function nedRetry(op,q){let e0;for(const w of [0,1500]){if(w)await nap(w);
 async function tryNed(list,pnu,log){let fail=false;for(const op of list){try{const d=await nedRetry(op,{pnu,numOfRows:'100'});const a=firstArr(d),ok=!a&&/totalCount/.test(JSON.stringify(d||{}));
     if(log)log.push(op+' → '+(a?a.length+'건\n'+JSON.stringify(a.slice(0,2),null,1):JSON.stringify(d).slice(0,300)));if(a)return a;if(ok)return null;fail=true}catch(e){fail=true;if(log)log.push(op+' → 오류 '+e.message)}}return fail?undefined:null}
 async function extraInfo(p){const log=PROBE?[]:null;
-  let [b,m,lc]=await Promise.all([tryNed(API_BLD,p.pnu,log),tryNed(API_MV,p.pnu,log),tryNed(API_LC,p.pnu,log),aptInfo(p).catch(()=>{})]);
+  // 토지 특성(이용 상황·도로 접면·맹지 등)은 부르지도 보여 주지도 않음 : 시군 담당자가 판단해 적는 조사 자료라 틀릴 수 있고, 사이트가 해석을 붙이지 않으려고
+  let [b,m,lc]=await Promise.all([tryNed(API_BLD,p.pnu,log),tryNed(API_MV,p.pnu,log),Promise.resolve(null),aptInfo(p).catch(()=>{})]);
   if(lc){const o=lc.slice().sort((a,b)=>String(pickF(b,[/stdrYear/i])).localeCompare(String(pickF(a,[/stdrYear/i]))))[0];
     p.lc={year:String(pickF(o,[/stdrYear/i])||''),use:String(pickF(o,[/ladUseSittn.*Nm$/i,/UseSittn.*Nm$/i])||''),hg:String(pickF(o,[/tpgrphHg.*Nm$/i])||''),
       frm:String(pickF(o,[/tpgrphFrm.*Nm$/i])||''),road:String(pickF(o,[/roadSide.*Nm$/i])||'')};if(!(p.lc.use||p.hg||p.lc.road||p.lc.hg))p.lc=null}
@@ -558,6 +569,15 @@ const FARM=/^(전|답|과수원|목장용지)$/;
 function brokerFee(v,house){if(!house)return {fee:Math.round(v*.009),how:'0.9% 이내 협의'};
   const T=[[5e7,.006,25e4],[2e8,.005,8e5],[9e8,.004,0],[12e8,.005,0],[15e8,.006,0],[1e99,.007,0]],t=T.find(x=>v<x[0]);let f=Math.round(v*t[1]);if(t[2])f=Math.min(f,t[2]);
   return {fee:f,how:`주택 요율 ${(t[1]*100).toFixed(1)}%${t[2]?` · 한도 ${won(t[2])}`:''}`}}
+// 전월세(임대차) 중개보수 상한 : 공인중개사법 시행규칙 별표 1·시·도 조례 (2021.10 개편 뒤 전국 같은 표) · 부가세 별도
+//   주택 : 5천만 미만 0.5%(한도 20만) · 1억 미만 0.4%(한도 30만) · 6억 미만 0.3% · 12억 미만 0.4% · 15억 미만 0.5% · 15억 이상 0.6%
+//   월세 거래금액 = 보증금 + 월세×100 (이게 5천만 미만이면 보증금 + 월세×70)
+//   오피스텔(전용 85㎡ 이하·부엌·화장실 등) 0.4% · 그 밖(토지·상가 등) 0.9% 이내 협의
+function rentBase(dep,mon){if(!mon)return dep;const b=dep+mon*100;return b<5e7?dep+mon*70:b}
+function rentFee(v,K){if(K.k==='house'){const T=[[5e7,.005,2e5],[1e8,.004,3e5],[6e8,.003,0],[12e8,.004,0],[15e8,.005,0],[1e99,.006,0]],t=T.find(x=>v<x[0]);let f=Math.round(v*t[1]);if(t[2])f=Math.min(f,t[2]);
+    return {fee:f,how:`주택 임대차 요율 ${(t[1]*100).toFixed(1)}%${t[2]?` · 한도 ${won(t[2])}`:''}`}}
+  if(K.k==='ofs')return {fee:Math.round(v*.004),how:'오피스텔 0.4% 이내 (요건을 못 갖추면 0.9%)'};
+  return {fee:Math.round(v*.009),how:'0.9% 이내 협의'}}
 function acqTax(v,farm,house){if(house){const r=v<=6e8?1:v<=9e8?(v*2/3e8-3):3,R=Math.round(r*100)/100;return {tax:Math.round(v*R/100*1.1),how:`1주택 기준 ${(R*1.1).toFixed(2)}% (취득세 ${R}%+지방교육세) · 전용 85㎡ 넘으면 농특세 0.2% 더`}}
   return farm?{tax:Math.round(v*.034),how:'농지 3.4% (취득세 3%·농특세 0.2%·지방교육세 0.2%) · 2년 이상 자경 농민은 1.6%'}:{tax:Math.round(v*.046),how:'4.6% (취득세 4%·농특세 0.2%·지방교육세 0.4%)'}}
 // 찍은 땅이 무엇인지 : 아파트·주택(땅 포함 한 덩어리)·오피스텔·그 밖의 건물·농지·토지
@@ -568,25 +588,57 @@ function dealKind(p){const bu=(p.bld||[]).map(x=>(x.use||'')+' '+(x.name||'')).j
   if(FARM.test(p.jimok||''))return {k:'farm',lab:`농지(${p.jimok})`,shed:(p.bld||[]).length>0};   // 농지 위 창고 등은 땅이 주인 → 농지 세율, 건물값만 4.6%
   if((p.bld||[]).length)return {k:'bldg',lab:((p.bld[0].use||'건물').replace(/제[12]종/,''))};
   return {k:'land',lab:p.jimok?`토지(${p.jimok})`:'토지'}}
+function rentTag(K){return K.k==='house'?'주택 임대차 요율 0.3~0.6% (금액별)':K.k==='ofs'?'0.4% 이내 (전용 85㎡ 이하·부엌·화장실 갖춘 경우, 아니면 0.9%)':'0.9% 이내 협의'}
 function rateTag(K){return K.k==='house'?'주택 요율 0.4~0.7% (금액별) · 땅 포함 금액':K.k==='ofs'?'0.5% 이내 (전용 85㎡ 이하·부엌·화장실 갖춘 경우, 아니면 0.9%)':'0.9% 이내 협의'}
-function costRows(p,v){const K=dealKind(p);if(!v)return '';
+function costRows(p,v){const K=dealKind(p),M=S.dmode||'sale';
+  if(M!=='sale'){const mon=M==='wolse'&&S.deal&&S.deal.pnu===p.pnu?(S.deal.r||0):0;if(!v&&!mon)return '';const b=rentBase(v,mon),B=rentFee(b,K);
+    return `${mon?`<div class="crow"><span>거래 금액</span><b>${won(b)}</b><small>보증금 + 월세×${v+mon*100<5e7?70:100} (월세는 이렇게 바꿔 계산해요)</small></div>`:''}<div class="crow"><span>중개보수</span><b>최대 ${won(B.fee)}</b><small>${B.how} · 부가세 별도 · 집주인·세입자 각각</small></div><p class="hint">전세·월세는 취득세가 없어요.</p>`}
+  if(!v)return '';
   let B;if(K.k==='house')B=brokerFee(v,true);else if(K.k==='ofs')B={fee:Math.round(v*.005),how:'0.5% 이내 (요건을 못 갖추면 0.9%)'};else B=brokerFee(v,false);
   const A=K.k==='house'?acqTax(v,false,true):acqTax(v,K.k==='farm',false);
   return `<div class="crow"><span>중개보수</span><b>최대 ${won(B.fee)}</b><small>${B.how} · 부가세 별도 · 파는 사람·사는 사람 각각</small></div>
   <div class="crow"><span>취득세</span><b>${won(A.tax)}</b><small>${A.how}${K.k==='ofs'?' · 오피스텔은 주택 외 세율':''}${K.shed?' · 땅 위 건물(창고 등) 값은 4.6%로 따로 계산돼요':''}</small></div>`}
-function costHTML(p){const K=dealKind(p),v=S.deal&&S.deal.pnu===p.pnu?S.deal.v:0;
+function costHTML(p){const K=dealKind(p),v=S.deal&&S.deal.pnu===p.pnu?S.deal.v:0,r=S.deal&&S.deal.pnu===p.pnu?(S.deal.r||0):0,M=S.dmode||'sale';
   return `<h2 class="sub2 costh" id="secCost">중개보수 및 취득세 <span class="mock">모의계산</span></h2>
-  <div class="cost"><div class="dealk">이 땅 : <b>${esc(K.lab)}</b> · 사고팔 때(매매) 기준${K.k==='house'?' · 집과 땅을 한 덩어리로 계산해요':''}</div>
-  <label class="dealin">거래 금액<input id="dealV" type="text" inputmode="numeric" placeholder="예) 150,000,000" value="${v?v.toLocaleString():''}"><span>원</span><em>* ${rateTag(K)}</em></label>
+  <div class="cost"><div class="dmode" role="group" aria-label="거래 방식">${[['sale','매매'],['jeonse','전세'],['wolse','월세']].map(([k,l])=>`<button type="button" data-dm="${k}" aria-pressed="${M===k}">${l}</button>`).join('')}</div>
+  <div class="dealk">이 땅 : <b>${esc(K.lab)}</b> · ${M==='sale'?'사고팔 때(매매) 기준':M==='jeonse'?'전세 기준':'월세 기준'}${K.k==='house'&&M==='sale'?' · 집과 땅을 한 덩어리로 계산해요':''}</div>
+  <label class="dealin">${M==='sale'?'거래 금액':'보증금'}<input id="dealV" type="text" inputmode="numeric" placeholder="${M==='sale'?'예) 150,000,000':M==='jeonse'?'예) 100,000,000':'예) 10,000,000'}" value="${v?v.toLocaleString():''}"><span>원</span>${M!=='wolse'?`<em>* ${M==='sale'?rateTag(K):rentTag(K)}</em>`:''}</label>
+  ${M==='wolse'?`<label class="dealin">월세<input id="dealR" type="text" inputmode="numeric" placeholder="예) 500,000" value="${r?r.toLocaleString():''}"><span>원</span><em>* ${rentTag(K)}</em></label>`:''}
   <div id="costRows">${costRows(p,v)}</div>
   ${K.mix?'<p class="hint">상가주택이면 주택 면적이 더 클 때 주택 요율, 상가 면적이 더 클 때 0.9% 이내예요.</p>':''}
   <ul class="cnote">
    <li>* 중개보수는 시·도 조례·공인중개사법 시행규칙의 상한이라 협의해서 낮출 수 있어요</li>
    <li>* 주택 매매 : 5천만 원 미만 0.6%(한도 25만 원) · 2억 미만 0.5%(한도 80만 원) · 9억 미만 0.4% · 12억 미만 0.5% · 15억 미만 0.6% · 15억 이상 0.7%</li>
+   <li>* 주택 전세·월세 : 5천만 원 미만 0.5%(한도 20만 원) · 1억 미만 0.4%(한도 30만 원) · 6억 미만 0.3% · 12억 미만 0.4% · 15억 미만 0.5% · 15억 이상 0.6% · 월세는 보증금 + 월세×100 (5천만 원 미만이면 ×70)</li>
    <li>* 취득세 : 토지·건물 4.6% · 농지 3.4% (2년 이상 자경 농민 1.6%) · 주택 1~3%와 지방교육세 · 감면·주택 수에 따라 달라져요</li>
    <li>* 2026년 기준 요율이에요. 감면·중과(다주택 등)는 빠져 있고, 법이 바뀌면 달라질 수 있어요</li>
    <li>* 정확한 세금은 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 ↗</a>나 시·군·구 세무과에서 확인하세요</li>
   </ul></div>`}
+// ───────── 국가지점번호 안내 캐릭터 : 소방관 「구구」 · 경찰 「순찰이」 (이 사이트에서 새로 그린 캐릭터) ─────────
+const GPCH=(()=>{const K='#1b2340',S=`stroke="${K}" stroke-width="3"`;
+  const face=(cx,cy)=>`<circle cx="${cx-9}" cy="${cy}" r="4" fill="${K}"/><circle cx="${cx+9}" cy="${cy}" r="4" fill="${K}"/><circle cx="${cx-7.5}" cy="${cy-1.5}" r="1.3" fill="#fff"/><circle cx="${cx+10.5}" cy="${cy-1.5}" r="1.3" fill="#fff"/><ellipse cx="${cx-16}" cy="${cy+10}" rx="6" ry="4" fill="#f5a3a3"/><ellipse cx="${cx+16}" cy="${cy+10}" rx="6" ry="4" fill="#f5a3a3"/><path d="M${cx-6} ${cy+9}q6 6 12 0" fill="none" ${S} stroke-linecap="round"/>`;
+  const fire=`<svg class="msc" viewBox="0 0 120 150" width="92" aria-label="소방관 구구"><ellipse cx="60" cy="143" rx="36" ry="6" fill="#d9cdb4"/>
+    <rect x="32" y="84" width="56" height="54" rx="14" fill="#f08a24" ${S}/><path d="M33 112h54M33 124h54" stroke="#ffd43b" stroke-width="6"/><path d="M33 112h54M33 124h54" stroke="#e8e8e8" stroke-width="2"/>
+    <ellipse cx="28" cy="104" rx="7" ry="12" fill="#f08a24" ${S}/><ellipse cx="92" cy="104" rx="7" ry="12" fill="#f08a24" ${S}/>
+    <circle cx="60" cy="62" r="26" fill="#ffe3c4" ${S}/>${face(60,66)}
+    <path d="M33 54q27-44 54 0z" fill="#e5484d" ${S} stroke-linejoin="round"/><rect x="27" y="50" width="66" height="9" rx="4.5" fill="#c9343a" ${S}/>
+    <path d="M52 26h16l-2 16h-12z" fill="#ffd43b" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><text x="60" y="38" font-size="8.5" font-weight="900" text-anchor="middle" fill="${K}" font-family="sans-serif">119</text></svg>`;
+  const police=`<svg class="msc" viewBox="0 0 120 150" width="92" aria-label="경찰 순찰이"><ellipse cx="60" cy="143" rx="36" ry="6" fill="#d9cdb4"/>
+    <rect x="32" y="84" width="56" height="54" rx="14" fill="#2f4a8a" ${S}/><path d="M48 85l12 14 12-14" fill="#a9d1f5" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M73 106l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#ffd43b" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="104" rx="7" ry="12" fill="#2f4a8a" ${S}/><ellipse cx="92" cy="104" rx="7" ry="12" fill="#2f4a8a" ${S}/>
+    <circle cx="60" cy="62" r="26" fill="#ffe3c4" ${S}/>${face(60,66)}
+    <path d="M30 46q30-26 60 0l-4 8H34z" fill="#2f4a8a" ${S} stroke-linejoin="round"/><path d="M33 54q27 8 54 0l4 6q-31 10-62 0z" fill="${K}"/>
+    <circle cx="60" cy="40" r="6" fill="#ffd43b" stroke="${K}" stroke-width="2.5"/><text x="60" y="43" font-size="6.5" font-weight="900" text-anchor="middle" fill="${K}" font-family="sans-serif">112</text></svg>`;
+  return {fire,police}})();
+function gpHTML(){const n=window.__gpLast;return `<div class="empty mscbox"><div class="mscm">${n?`여기는 <b>${n}</b> 이에요!`:'지도의 칸을 눌러 보세요!'}</div><div class="mscs">${GPCH.fire+GPCH.police}</div>
+  <b class="msct">국가지점번호가 <span>뭐예요?</span></b>
+  ${n?`<div class="gpbig"><span>누른 곳 국가지점번호</span><b>${n}</b><small>위급할 때 119·112에 이 번호를 불러 주세요</small><div class="gpact"><button type="button" onclick="if(window.__gpLL){window.__gpSave(window.__gpLL.lat,window.__gpLL.lng,0);this.textContent='✓ 저장했어요';this.disabled=true}">📌 수첩에 저장</button><a href="gp.html">📒 수첩 보기</a></div></div>`:''}
+  <ol class="mscl"><li><b>건물이 없는 산·들·바다</b>에서도 위치를 알릴 수 있게 전국을 <b>가로세로 10m 격자</b>로 나눠 붙인 번호예요</li>
+  <li><b>글자 2개 + 숫자 8자리</b>예요. 글자는 100km 칸, 숫자 앞 4자리는 가로(동쪽), 뒤 4자리는 세로(북쪽) 위치예요</li>
+  <li>등산로·해안가 등의 <b>국가지점번호판</b>에 적혀 있어요. 번호판이 없는 곳도 같은 규칙으로 번호가 정해져 있어요</li>
+  <li>길을 잃거나 다쳤을 때 <b>119·112에 이 번호</b>를 알려 주면 위치를 찾는 데 도움이 돼요</li></ol>
+  <small>지도를 누르면 그 자리 번호가 나와요 · 단추를 다시 누르면 꺼지고 말뚝이가 돌아와요 · 지도 좌표로 계산한 값이에요</small></div>`}
 // ───────── 마스코트 : 말뚝이(경계점표지) · 땅이(두더지) ─────────
 // 그림은 mascot.js (날씨에 따라 옷을 갈아입음 : 'wx' 이벤트로 받은 날씨)
 let WXK='';addEventListener('wx',e=>{const k=window.MASCOT?MASCOT.kind(e.detail.current.weather_code):'';if(k===WXK)return;WXK=k;if(!S.parcel&&$('landInfo'))$('landInfo').innerHTML=infoHTML()});
@@ -595,15 +647,15 @@ function emptyHTML(){const M=window.MASCOT,g=M&&M.greet?M.greet():{},a=MSCANI&&g
   <ol class="mscl"><li>위 칸에 <b>지번·도로명·장소</b>를 넣어 찾거나</li><li>지도를 <b>확대</b>해서 땅을 바로 누르면</li><li>공시지가·용도지역·측량비·중개보수가 한 번에 나와요</li></ol>
   <small>같은 땅을 한 번 더 누르면 처음 화면으로 돌아와요</small></div>`}
 function infoHTML(){
+  if(window.__GPM)return gpHTML();
   const p=S.parcel;
-  return p?`<div><div class="addr">${esc(p.addr)}${p.rv?` <a class="rvb" href="https://map.kakao.com/link/roadview/${p.rv[0]},${p.rv[1]}" target="_blank" rel="noopener" title="카카오맵 로드뷰로 이 땅 주변 보기">📷 로드뷰</a>`:''}</div>${p.road?`<div class="road">도로명 ${esc(p.road)}</div>`:p.roadNone?`<div class="road" style="color:var(--mut)">도로명주소 없음 <span style="font-size:12px">(건물이 없는 땅은 도로명주소가 없어요)</span></div>`:''}<div class="meta">${p.ar?`면적 <b>${(+p.ar).toLocaleString()}㎡</b> (${Math.round(p.ar*0.3025).toLocaleString()}평) · `:p.mapAr?`면적 약 ${(+p.mapAr).toLocaleString()}㎡ (지도에서 잰 값) · `:''}${p.jimok?'지목 '+esc(p.jimok)+qm('jimok')+' · ':''}${p.own?'소유 '+esc(p.own)+qm('own')+' · ':''}${p.scale?'축척 '+esc(/^\d+$/.test(p.scale)&&+p.scale>0?'1/'+p.scale:p.scale)+' · ':''}공시지가 ${p.price?p.price.toLocaleString()+'원/㎡'+(p.year?' ('+esc(p.year)+'년'+(p.month?' '+esc(p.month)+'월':'')+')':''):'자료 없음'}</div></div>`
+  return p?`<div><div class="addr">${esc(p.addr)}${p.rv?` <a class="rvb" href="https://map.kakao.com/link/roadview/${p.rv[0]},${p.rv[1]}" target="_blank" rel="noopener" title="카카오맵 로드뷰로 이 땅 주변 보기">📷 로드뷰로 이 땅 보기 ↗</a>`:''}</div>${p.road?`<div class="road">도로명 ${esc(p.road)}</div>`:p.roadNone?`<div class="road" style="color:var(--mut)">도로명주소 없음 <span style="font-size:12px">(건물이 없는 땅은 도로명주소가 없어요)</span></div>`:''}${p.center&&window.__gpno(p.center[0],p.center[1])?`<div class="road" style="color:var(--mut)">국가지점번호 <b style="color:var(--ink)">${window.__gpno(p.center[0],p.center[1])}</b> <span style="font-size:12px">(땅 가운데)</span>${qm('gp')}</div>`:''}<div class="meta">${p.ar?`면적 <b>${(+p.ar).toLocaleString()}㎡</b> (${Math.round(p.ar*0.3025).toLocaleString()}평) · `:p.mapAr?`면적 약 ${(+p.mapAr).toLocaleString()}㎡ (지도에서 잰 값) · `:''}${p.jimok?'지목 '+esc(p.jimok)+qm('jimok')+' · ':''}${p.own?'소유 '+esc(p.own)+qm('own')+' · ':''}${p.scale?'축척 '+esc(/^\d+$/.test(p.scale)&&+p.scale>0?'1/'+p.scale:p.scale)+' · ':''}공시지가 ${p.price?p.price.toLocaleString()+'원/㎡'+(p.year?' ('+esc(p.year)+'년'+(p.month?' '+esc(p.month)+'월':'')+')':''):'자료 없음'}</div></div>`
     +(p&&p.uses&&p.uses.length?useHTML(p.uses):'')
     +(p&&window.DOKDO&&DOKDO.is(p.addr)?DOKDO.card():'')
     +(p&&p.hist&&p.hist.length>1?histHTML(p.hist):'')
-    +(p&&p.lc?lcHTML(p.lc):'')
     +(p&&p.bld&&p.bld.length?bldHTML(p.bld):'')
     +(p&&p.mv&&p.mv.length?mvHTML(p.mv):'')
-    +(p&&p.xiFail?`<div class="hint" style="margin-top:8px">건물·토지 특성·이동 연혁을 브이월드에서 못 받아 왔어요. <button type="button" class="linkb" id="xiRetry" style="text-decoration:underline;color:var(--blue);background:none;border:0;padding:0;font:inherit;cursor:pointer">다시 받아 오기</button></div>`:'')
+    +(p&&p.xiFail?`<div class="hint" style="margin-top:8px">건물·이동 연혁을 브이월드에서 못 받아 왔어요. <button type="button" class="linkb" id="xiRetry" style="text-decoration:underline;color:var(--blue);background:none;border:0;padding:0;font:inherit;cursor:pointer">다시 받아 오기</button></div>`:'')
     +(p&&p.probe?`<details class="hist" open><summary>API 점검 결과 (probe)</summary><pre style="white-space:pre-wrap;font-size:11px;max-height:340px;overflow:auto">${esc(p.probe)}</pre></details>`:'')
     :emptyHTML()}
 // 실거래 : 이 땅이 아파트면 그 단지 거래 · 우리 동네 땅값 변동률 (중개보수는 아래 costBox)
@@ -643,9 +695,12 @@ function pBoxHTML(){
   <p class="hint" style="margin:0">모르면 '일반 땅'. 도시개발·구획정리로 새로 만든 땅은 '좌표 지역'(경계점좌표등록부)인 경우가 많아요.</p></div>`;
 }
 // 거래 금액 넣으면 그 자리에서 다시 계산 (입력칸은 그대로 두고 아래 줄만 바꿈)
-document.addEventListener('input',e=>{if(e.target.id!=='dealV'||!S.parcel)return;const raw=e.target.value.replace(/[^\d]/g,''),v=Math.min(+raw||0,1e13);
-  S.deal={pnu:S.parcel.pnu,v};const pos=e.target.value.length-e.target.selectionStart;e.target.value=v?v.toLocaleString():'';try{const q=Math.max(0,e.target.value.length-pos);e.target.setSelectionRange(q,q)}catch(_){}
+document.addEventListener('input',e=>{const id=e.target.id;if((id!=='dealV'&&id!=='dealR')||!S.parcel)return;const raw=e.target.value.replace(/[^\d]/g,''),n=Math.min(+raw||0,1e13);
+  const o=S.deal&&S.deal.pnu===S.parcel.pnu?S.deal:{pnu:S.parcel.pnu,v:0,r:0};S.deal=Object.assign({},o,id==='dealV'?{v:n}:{r:n});const v=S.deal.v;const pos=e.target.value.length-e.target.selectionStart;e.target.value=n?n.toLocaleString():'';try{const q=Math.max(0,e.target.value.length-pos);e.target.setSelectionRange(q,q)}catch(_){}
   const r=$('costRows');if(r)r.innerHTML=costRows(S.parcel,v)});
+// 매매·전세·월세 고르기 (고른 방식은 다른 땅을 눌러도 그대로)
+document.addEventListener('click',e=>{const b=e.target.closest('.dmode button[data-dm]');if(!b||!S.parcel)return;S.dmode=b.dataset.dm;
+  if(S.deal&&S.deal.pnu===S.parcel.pnu)S.deal={pnu:S.parcel.pnu,v:0,r:0};const c=$('costBox');if(c)c.innerHTML=costHTML(S.parcel);window.__T&&__T('중개보수 방식',{방식:b.textContent})});
 function bindInputs(){
   $('landInfo').onclick=e=>{const b=e.target.closest('.bar[data-hv]');if(b&&$('hv')){$('hv').textContent=b.dataset.hv;for(const x of b.parentNode.children)x.classList.toggle('on',x===b)}};
   $('lands').onclick=e=>{const b=e.target.closest('button');if(b){S.land=b.dataset.l;render()}};
@@ -850,7 +905,7 @@ function sumHTML(){const r=compute(S),p=S.parcel,lx=p&&typeof findLX==='function
    ${p?row2('소유 구분',esc(p.own||''),'축척',esc(scl)):''}
    ${row('공시지가',`<b>${S.price.toLocaleString()}원/㎡</b>${p&&p.year?' ('+esc(p.year)+'년)':''}${esc(trend)}`)}
    ${row('용도지역',zones.length?`<b>${esc(zones.join(', '))}</b>${etc.length?`<br><span class="hint">${esc(etc.slice(0,6).join(' · '))}${etc.length>6?` 외 ${etc.length-6}건`:''}</span>`:''}`:'')}
-   ${p&&p.lc?row('토지 특성',esc([p.lc.use,p.lc.road?(/맹지/.test(p.lc.road)?p.lc.road:'도로 접면 '+p.lc.road):'',p.lc.hg,p.lc.frm].filter(Boolean).join(' · '))):''}
+   
    ${row('건물',esc(bTxt))}
    ${p&&p.apt?row('아파트 실거래',`${esc(p.apt.n)} · 최근 ${esc(p.apt.rows[0].d.replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3'))} 전용 ${Math.round(+p.apt.rows[0].a)}㎡ ${esc(p.apt.rows[0].f)}층 <b>${eok(p.apt.rows[0].p)}</b> <span class="hint">(최근 3년 ${p.apt.rows.length}건)</span>`):''}
    ${row('토지 이동',MV?MV.map(x=>`${esc(x.d||'-')} ${esc(x.why)}`).join('<br>')+(p.mv.length>3?`<span class="hint"> 외 ${p.mv.length-3}건</span>`:''):'')}
@@ -924,6 +979,23 @@ function sheetHead(){const p=S.parcel;$('shTitle').textContent=p?p.addr:'지도�
   if(isSheet())setTimeout(()=>{$('side').scrollTop=0},0);
   addEventListener('resize',()=>{if(!isSheet())$('side').style.removeProperty('--sy');else setSheet(SHEET)})}
 render();
+// UTM-K 정·역변환 (GRS80, 중앙자오선 127.5°, 원점 위도 38°, 축척 0.9996, 가산 1,000,000 / 2,000,000)
+const GPK=(()=>{const a=6378137,f=1/298.257222101,k0=0.9996,l0=127.5*Math.PI/180,p0=38*Math.PI/180,e2=f*(2-f),ep2=e2/(1-e2),D=Math.PI/180;
+  const M=p=>a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*p-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p)),M0=M(p0);
+  const fwd=(lat,lng)=>{const p=lat*D,N=a/Math.sqrt(1-e2*Math.sin(p)**2),T=Math.tan(p)**2,C=ep2*Math.cos(p)**2,A=(lng*D-l0)*Math.cos(p);
+    return [1e6+k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120),2e6+k0*(M(p)-M0+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720))]};
+  const inv=(x,y)=>{const m=M0+(y-2e6)/k0,mu=m/(a*(1-e2/4-3*e2*e2/64-5*e2**3/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+    const p1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu);
+    const C1=ep2*Math.cos(p1)**2,T1=Math.tan(p1)**2,N1=a/Math.sqrt(1-e2*Math.sin(p1)**2),R1=a*(1-e2)/Math.pow(1-e2*Math.sin(p1)**2,1.5),Dd=(x-1e6)/(N1*k0);
+    const lat=p1-(N1*Math.tan(p1)/R1)*(Dd*Dd/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Dd**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Dd**6/720);
+    const lng=l0+(Dd-(1+2*T1+C1)*Dd**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*Dd**5/120)/Math.cos(p1);return [lat/D,lng/D]};
+  const H='가나다라마바사아자차카타파하';
+  const no=(x,y)=>{const xi=Math.floor((x-7e5)/1e5),yi=Math.floor((y-13e5)/1e5);if(xi<0||yi<0||xi>=H.length||yi>=H.length)return '';const d=v=>String(Math.floor((((v%1e5)+1e5)%1e5)/10)).padStart(4,'0');return `${H[xi]}${H[yi]} ${d(x)} ${d(y)}`};
+  return {fwd,inv,no,H}})();
+window.GPK=GPK;window.__gpno=(lat,lng)=>{const [x,y]=GPK.fwd(lat,lng);return GPK.no(x,y)};   // LX 다목적위치표지판 93개 실제 번호와 모두 일치 확인
+// 지점번호 수첩 : 누를 때만 이 휴대폰에 저장 (자동 기록 없음 · 서버로 보내지 않음) · 수첩 화면은 gp.html (인터넷 없이도 열림)
+window.__gpSave=(la,lo,ac)=>{const [x,y]=GPK.fwd(la,lo),n=GPK.no(x,y);if(!n)return '';let a=[];try{a=JSON.parse(localStorage.getItem('sg_gpbook')||'[]')}catch(e){}
+  a.unshift({t:Date.now(),n,la:+la.toFixed(6),lo:+lo.toFixed(6),ac:ac?Math.round(ac):0,m:''});try{localStorage.setItem('sg_gpbook',JSON.stringify(a.slice(0,100)))}catch(e){}window.__T&&__T('지점번호 수첩 저장');return n};
 function tip(t){document.getElementById('tip').textContent=t}
 function addrTip(){const p=S.parcel;if(p)tip(p.addr+(p.road?'\n도로명 '+p.road:''))}
 // ───────── 지도 (브이월드) ─────────
@@ -943,19 +1015,29 @@ const layers=KEY?{base:L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${KEY}/
   :{base:L.layerGroup()};
 // 브이월드 점검·장애 때 안내 (한 번만)
 let VWD=false;function vwDown(){if(VWD)return;VWD=true;const m=document.createElement('div');m.className='nokey vwd';
-  m.innerHTML='<b>지도 서비스를 잠시 쓸 수 없어요</b>지도를 제공하는 브이월드(국토교통부)가 점검 중이거나 접속이 많아요.<a href="https://www.vworld.kr/notice/serviceNotice.html" target="_blank" rel="noopener">브이월드 점검 안내 보기</a><small>수수료 계산은 오른쪽 칸에 직접 넣어 쓸 수 있어요. <button type="button" onclick="this.closest(\'.nokey\').remove()">닫기</button></small>';
+  const say=t=>{const p=document.createElement('p');p.className='nkwhy';p.innerHTML=t;m.insertBefore(p,m.querySelector('a'))};
+  m.innerHTML='<b>브이월드(국토교통부) 지도에 문제가 생겼어요</b>지금은 오픈스트리트맵으로 바탕 지도만 보여 드려요. <b class="nkb">내 땅(지번·공시지가·용도지역)은 브이월드가 돌아와야 볼 수 있어요.</b> 아파트·관광·생활은 그대로 쓸 수 있어요.<a href="https://www.vworld.kr/" target="_blank" rel="noopener">브이월드 홈페이지 열어 보기</a><small class="nkcs">브이월드 고객센터 1661-0115</small><small>수수료 계산은 오른쪽 칸에 직접 넣어 쓸 수 있어요. <button type="button" onclick="this.closest(\'.nokey\').remove()">닫기</button></small>';
   document.querySelector('.mapwrap').appendChild(m);
+  // 바탕 지도만이라도 : 오픈스트리트맵 (키 필요 없음 · 브이월드 그림 아래에 깔아 둠 → 살아나면 브이월드가 덮고 곧 걷어 냄)
+  if(!window.__osm)window.__osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:21,maxNativeZoom:19,zIndex:0,attribution:'© OpenStreetMap'}).addTo(map);
   // 브이월드에 주소 찾기를 한 번 물어서 진짜 이유를 알아냄 (키 오류·사용량 초과 등이면 그 말을 그대로 보여 줌)
   vw('address',{service:'address',request:'getcoord',version:'2.0',crs:'epsg:4326',type:'road',address:'경상북도 안동시 풍천면 도청대로 455'},7000).then(d=>{
     const r=d&&d.response,e=r&&r.error;let why='';
     if(r&&r.status==='OK')why='브이월드 주소 찾기는 되는데 지도 그림만 안 와요. 브이월드 지도 서버 쪽 문제일 가능성이 커요.';
     else if(e)why=`브이월드 답 : ${esc(e.code||'')} ${esc(e.text||'')}`;
-    if(why){const p=document.createElement('p');p.className='nkwhy';p.innerHTML=why;m.insertBefore(p,m.querySelector('a'))}
-    console.warn('브이월드 확인',d)}).catch(err=>console.warn('브이월드 확인 실패',err))}
+    else why='이 기기에서 브이월드 서버(api.vworld.kr)에 연결이 안 돼요. 회사망(행정망)이나 보안 프로그램이 막고 있을 수 있어요.';
+    say(why);console.warn('브이월드 확인',d)}).catch(err=>{say('이 기기에서 브이월드 서버(api.vworld.kr)에 연결이 안 돼요. 회사망(행정망)이나 보안 프로그램이 막고 있을 수 있어요.');console.warn('브이월드 확인 실패',err)});
+  // PC 시계가 많이 틀리면 보안 연결(https)이 실패해서 지도가 안 옴 → 이 사이트 서버 시각과 비교
+  fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date')||'');if(d&&Math.abs(d-Date.now())>10*60*1000)say(`이 기기의 날짜·시간이 실제와 ${Math.round(Math.abs(d-Date.now())/60000)}분 넘게 달라요. 시계를 맞추면 지도가 나올 수 있어요.`)}).catch(()=>{});
+  // 다른 PC·휴대폰은 되는데 이 PC만 안 될 때 확인할 것
+  const h=document.createElement('p');h.className='nkwhy nkpc';h.innerHTML='<b>다른 기기는 되는데 이 기기만 안 되면</b> ① Ctrl+F5로 새로 고침 ② 다른 브라우저(크롬·엣지)로 열기 ③ 브라우저의 추적 방지를 「기본」으로 ④ 날짜·시간 확인 ⑤ 회사망(행정망)이면 api.vworld.kr 접속이 막혔는지 전산 담당에게 문의';m.insertBefore(h,m.querySelector('small'))}
 // 지도 그림이 계속 안 받아지면 알려 줌 (브이월드 사용량 초과 등)
-function watchTiles(l){if(!l||!l.on)return;let ok=0,bad=0,told=false;l.on('tileload',()=>{ok++;bad=0;if(VWD){const n=document.querySelector('.nokey.vwd');if(n)n.remove();VWD=false;told=false}});   // 다시 받아지면 안내 창은 저절로 닫음
-  l.on('tileerror',()=>{bad++;if(!told&&bad>=8&&ok<1){told=true;vwDown();console.warn('지도 타일 오류 계속됨')}})}
-watchTiles(layers.base);
+function watchTiles(l){if(!l||!l.on)return;let ok=0,bad=0,told=false;
+  // 브이월드가 멈추면 오류도 안 주고 그림만 끝없이 기다리게 함 (예전에 본 곳은 브라우저에 남은 그림이 떠서 멀쩡해 보임)
+  // → 지도를 옮기거나 확대한 뒤 8초가 지나도 아직 안 온 그림이 남아 있으면 멈춘 것으로 보고 비상 지도로
+  let hang=null;l.on('loading',()=>{clearTimeout(hang);const k=ok;hang=setTimeout(()=>{if(map.hasLayer(l)&&Object.values(l._tiles||{}).some(t=>t.current&&!t.loaded)&&!told){told=true;vwDown();console.warn('지도 타일 응답 없음')}},8000)});l.on('load',()=>clearTimeout(hang));if(map.hasLayer(l))l.fire('loading');l.on('tileload',()=>{ok++;bad=0;if(VWD){const n=document.querySelector('.nokey.vwd');if(n)n.remove();VWD=false;told=false}if(window.__osm){map.removeLayer(window.__osm);window.__osm=null}});   // 다시 받아지면 안내 창은 저절로 닫음
+  l.on('tileerror',()=>{bad++;if(!told&&bad>=8){told=true;vwDown();console.warn('지도 타일 오류 계속됨')}})}   // 그림이 8장 줄줄이 안 오면 (쓰는 도중에 멈춰도)
+watchTiles(layers.base);watchTiles(layers.sat);
 // 위성 사진이 하나도 안 오면 일반 지도로 자동 복귀
 if(layers.sat){let ok=0,bad=0;layers.sat.on('tileload',()=>{ok++;bad=0});layers.sat.on('tileerror',()=>{bad++;
   if(bad>=6&&ok<1&&cur==='sat'){bad=-999;map.removeLayer(layers.sat);cur='base';layers.base.addTo(map).bringToBack();$('bLayer').textContent='위성';if(typeof syncNames==='function')syncNames();
@@ -1122,7 +1204,8 @@ function innerPt(g){const P=g.type==='Polygon'?[g.coordinates]:g.coordinates;let
   for(let k=0;k<3;k++){sx/=4;sy/=4;const cx=bx,cy=by;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=cx+i*sx,y=cy+j*sy;if(!inside(x,y))continue;const d=dist(x,y);if(d>bd){bd=d;bx=x;by=y}}}
   return [by,bx/kx]}
 function polyArea(polys){return polys.reduce((s,p)=>s+ringArea(p[0])-p.slice(1).reduce((h,r)=>h+ringArea(r),0),0)}
-async function pick(lat,lon,pnuQ){window.__picked=1;window.dispatchEvent(new Event('parcelreset'));
+async function pick(lat,lon,pnuQ){window.__picked=1;window.dispatchEvent(new Event('parcelreset'));if(document.body.classList.contains('sideoff')&&typeof setSide==='function')setSide(false);   // 칸을 접어 둔 채 땅을 누르면 다시 펴서 보여 줌
+  
   if(!KEY)return tip('브이월드 키(config.js)가 없어 땅을 고를 수 없어요. 아래 칸에 직접 넣어 주세요');
   if(!pnuQ&&map.getZoom()<15){map.setView([lat,lon],17);return tip('조금 더 확대했어요. 내 땅을 다시 눌러 주세요')}
   tip('땅 정보를 가져오는 중…');
@@ -1147,7 +1230,33 @@ async function pick(lat,lon,pnuQ){window.__picked=1;window.dispatchEvent(new Eve
 // 고른 땅 안을 한 번 더 누르면 선택을 풀고 처음 화면으로
 const inGeom=(lat,lng)=>{const g=window.__geom;if(!g)return false;const P=g.type==='Polygon'?[g.coordinates]:g.coordinates;let ins=false;
   for(const poly of P)for(const r of poly)for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>lat)!==(yj>lat)&&lng<(xj-xi)*(lat-yi)/(yj-yi)+xi)ins=!ins}return ins};
-map.on('click',e=>{if(window.__meas&&window.__meas.on)return window.__meas.tap(e.latlng);if(window.__split&&window.__split.on)return window.__split.tap(e.latlng);
+// 국가지점번호 격자 (PC) : 지도 단계에 따라 100km → 10km → 1km → 100m → 10m 칸으로 바꿔 그림 · 모두 브라우저 계산 (서버에 묻는 것 없음)
+(()=>{const btn=$('bGp');if(!btn)return;const R=L.canvas({padding:.3}),G=L.layerGroup().addTo(map),HL=L.layerGroup().addTo(map);
+  // 칸 크기 : 화면에서 한 칸이 45px 넘는 것 중 가장 작은 칸 (100km·10km·1km·100m·10m)
+  const mpp=()=>40075016*Math.cos(map.getCenter().lat*Math.PI/180)/(256*Math.pow(2,map.getZoom())),stepOf=()=>{const m=mpp();for(const st of [10,100,1e3,1e4])if(st/m>=45)return st;return 1e5},LS={renderer:R,interactive:false,color:'#d7262b'};
+  const PHONE=matchMedia('(pointer:coarse)').matches;   // 휴대폰은 격자 없이 : 단추를 켜고 땅을 누르면 번호와 캐릭터 설명만
+  const draw=()=>{G.clearLayers();if(!window.__GPM||PHONE)return;const b=map.getBounds();let st=stepOf();
+    const cs=[b.getSouthWest(),b.getNorthWest(),b.getNorthEast(),b.getSouthEast()].map(c=>GPK.fwd(c.lat,c.lng));
+    const x0=Math.min(...cs.map(c=>c[0])),x1=Math.max(...cs.map(c=>c[0])),y0=Math.min(...cs.map(c=>c[1])),y1=Math.max(...cs.map(c=>c[1]));
+    while((x1-x0)/st>90||(y1-y0)/st>90)st*=10;
+    const sx=Math.floor(x0/st)*st,sy=Math.floor(y0/st)*st,ex=x1+st,ey=y1+st,seg=8,ln=(big,pts)=>L.polyline(pts,{...LS,weight:big?2.8:1.4,opacity:big?.95:.75}).addTo(G);
+    for(let x=sx;x<=ex;x+=st){const p=[];for(let i=0;i<=seg;i++)p.push(GPK.inv(x,sy+(ey-sy)*i/seg));ln(x%1e5===0&&st<1e5||st===1e5,p)}
+    for(let y=sy;y<=ey;y+=st){const p=[];for(let i=0;i<=seg;i++)p.push(GPK.inv(sx+(ex-sx)*i/seg,y));ln(y%1e5===0&&st<1e5||st===1e5,p)}
+    // 칸 이름표 : 100km 칸은 글자(다사), 10km·1km 칸은 앞자리 (칸이 많지 않을 때만)
+    const nx=Math.ceil((x1-sx)/st),ny=Math.ceil((y1-sy)/st);
+    if(st>=1e3&&st/mpp()>=95&&nx*ny<=120)for(let x=sx;x<x1;x+=st)for(let y=sy;y<y1;y+=st){const n=GPK.no(x+st/2,y+st/2);if(!n)continue;
+      const t=st===1e5?n.slice(0,2):st===1e4?`${n.slice(0,2)} ${n[3]} ${n[8]}`:`${n.slice(0,2)} ${n.slice(3,5)} ${n.slice(8,10)}`;
+      L.marker(GPK.inv(x+st/2,y+st/2),{interactive:false,keyboard:false,icon:L.divIcon({className:'gpl'+(st===1e5?' big':''),html:t,iconSize:null})}).addTo(G)}};
+  window.__gpTap=ll=>{const [x,y]=GPK.fwd(ll.lat,ll.lng),n=GPK.no(x,y);if(!n)return tip('여기는 국가지점번호 범위 밖이에요');
+    const st=stepOf(),cx=Math.floor(x/st)*st,cy=Math.floor(y/st)*st;HL.clearLayers();
+    L.polygon([GPK.inv(cx,cy),GPK.inv(cx+st,cy),GPK.inv(cx+st,cy+st),GPK.inv(cx,cy+st)],{renderer:R,interactive:false,color:'#d7262b',weight:2,fillColor:'#d7262b',fillOpacity:.25}).addTo(HL);
+    L.circleMarker(ll,{renderer:R,interactive:false,radius:5,color:'#fff',weight:2,fillColor:'#d7262b',fillOpacity:1}).addTo(HL);
+    window.__gpLast=n;window.__gpLL=ll;$('landInfo').innerHTML=infoHTML();if(PHONE&&document.body.classList.contains('sideoff')&&typeof setSide==='function')setSide(false);tip(`${n} · 위급할 때 119·112에 이 번호를 불러 주세요`);window.__T&&__T('국가지점번호 격자 누르기')};
+  btn.onclick=()=>{window.__GPM=!window.__GPM;btn.setAttribute('aria-pressed',String(window.__GPM));window.__gpLast=null;HL.clearLayers();
+    if(window.__GPM){draw();tip(PHONE?'국가지점번호 모드예요 · 땅을 누르면 그 자리 번호가 나와요 · 단추를 다시 누르면 꺼져요':'국가지점번호 격자예요 · 지도를 누르면 그 자리 번호가 나와요 · 단추를 다시 누르면 꺼져요');if(document.body.classList.contains('sideoff')&&typeof setSide==='function')setSide(false);window.__T&&__T('국가지점번호 격자 켜기')}else{G.clearLayers();tip('')}
+    $('landInfo').innerHTML=infoHTML();const sd=$('side');if(sd)sd.scrollTop=0};
+  map.on('moveend',()=>{if(window.__GPM)draw()})})();
+map.on('click',e=>{if(window.__GPM)return window.__gpTap(e.latlng);if(window.__meas&&window.__meas.on)return window.__meas.tap(e.latlng);if(window.__split&&window.__split.on)return window.__split.tap(e.latlng);
   if(S.parcel&&inGeom(e.latlng.lat,e.latlng.lng)){$('bReset').click();window.__geom=null;S.deal=null;if(window.__split&&window.__split.clear)window.__split.clear();map.closePopup();window.__T&&__T('땅 선택 풀기');tip('선택을 풀었어요 · 다른 땅을 눌러 보세요');return}
   pick(e.latlng.lat,e.latlng.lng);identify(e.latlng)});
 // 겹쳐 보기를 켠 상태에서 누른 자리의 용도지역·도시계획 이름을 말풍선으로
@@ -1269,8 +1378,12 @@ $('spClr').onclick=()=>{if(SP.on&&!SP.lines.length){SP.clear();return}SP.clear()
 const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
 if(!MOB)$('bMe').hidden=true; // PC는 GPS가 없어 회선 위치(엉뚱한 곳)가 잡히므로 내 위치를 쓰지 않음
 let meDot=null;const showMe=(la,lo,z)=>{map.setView([la,lo],z);if(meDot)meDot.setLatLng([la,lo]);else meDot=L.circleMarker([la,lo],{radius:7,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1,interactive:false}).addTo(map)};
+// 내 위치의 국가지점번호 : 산·들에서 길을 잃었을 때 119에 불러 줄 수 있게 크게 (닫기 전까지 그대로)
+const gpBox=(la,lo,ac)=>{const g=window.__gpno(la,lo);if(!g)return;let d=document.getElementById('gpBox');if(!d){d=document.createElement('div');d.id='gpBox';(document.querySelector('.mapwrap')||document.body).appendChild(d)}
+  d.innerHTML=`<button type="button" class="x" aria-label="닫기">✕</button><span>${ac?'지금 위치':'누른 곳'} 국가지점번호</span><b>${g}</b><small>위급할 때 119에 이 번호를 불러 주세요${ac?' · 휴대폰 위치 오차 약 '+Math.round(ac)+'m':''}</small><div class="gpact"><button type="button" class="sv">📌 수첩에 저장</button><a href="gp.html">📒 수첩 보기</a></div>`;d.hidden=false;d.querySelector('.x').onclick=()=>d.hidden=true;d.querySelector('.sv').onclick=e=>{window.__gpSave(la,lo,ac);e.target.textContent='✓ 저장했어요';e.target.disabled=true};window.__T&&__T('국가지점번호 보기')};
+map.on('contextmenu',e=>{if((window.__meas&&window.__meas.on)||(window.__split&&window.__split.on))return;gpBox(e.latlng.lat,e.latlng.lng,0)});   // 지도를 길게 누르면 그 자리 국가지점번호 (가려는 곳을 미리 저장)
 $('bMe').onclick=()=>{if(!navigator.geolocation)return tip('이 기기는 위치를 알 수 없어요');tip('내 위치를 찾는 중…');
-  navigator.geolocation.getCurrentPosition(p=>{const ac=p.coords.accuracy;showMe(p.coords.latitude,p.coords.longitude,ac>1500?15:18);tip(ac>1500?'이 기기는 위치가 정확하지 않아요 (인터넷 회선 기준이라 엉뚱한 곳이 나올 수 있어요). 주소로 찾아 주세요':'내 땅을 눌러 주세요')},()=>tip('위치 권한을 허용해 주세요'),{enableHighAccuracy:true,timeout:10000})};
+  navigator.geolocation.getCurrentPosition(p=>{const ac=p.coords.accuracy;showMe(p.coords.latitude,p.coords.longitude,ac>1500?15:18);if(ac<=1500)gpBox(p.coords.latitude,p.coords.longitude,ac);tip(ac>1500?'이 기기는 위치가 정확하지 않아요 (인터넷 회선 기준이라 엉뚱한 곳이 나올 수 있어요). 주소로 찾아 주세요':'내 땅을 눌러 주세요')},()=>tip('위치 권한을 허용해 주세요'),{enableHighAccuracy:true,timeout:10000})};
 // 첫 화면 : 공유 링크 > 내 위치 > 마지막으로 본 곳 > 경북도청
 {const VK='sg_view';let moved=false;
  try{const v=JSON.parse(localStorage.getItem(VK)||'null');if(!PENDING&&v&&v.z)map.setView([v.la,v.lo],v.z);else if(!PENDING)map.setView([36.5759,128.5056],14)}catch(e){}
@@ -1325,29 +1438,42 @@ $('sForm').onsubmit=async e=>{e.preventDefault();const q=$('sQ').value.trim();if
 document.addEventListener('click',e=>{if(!e.target.closest('#hits,#sForm'))$('hits').hidden=true});
 if(!KEY)tip('지도 인증키가 없어 지도를 쓸 수 없어요. 수수료는 오른쪽 칸에 직접 넣어 계산할 수 있어요');
 if(PENDING&&KEY)pick(0,0,PENDING.get('p'));
+// 아파트 탭 「내 땅에서 이 단지 땅 보기」 : 새로 열지 않고 내 땅 탭으로 옮겨 그 필지를 고름
+window.__pickPnu=p=>{if(KEY&&/^\d{19}$/.test(p))pick(0,0,p)};
 }
 }
 </script>
 <script>
 // 창 탭 : 아파트 거래·가볼 만한 곳은 처음 누를 때 한 번만 불러오고, 그 뒤로는 숨겼다 보였다만 함
 // 탭 안 페이지는 브라우저가 예전 파일을 들고 있지 않게 버전 꼬리표를 붙여 부름 (sw.js 버전과 같이 올림)
-const PAGEV='152';
+const PAGEV='185';
 (()=>{const bar=document.querySelector('.wtabs');if(!bar)return;const F={apt:document.getElementById('vApt'),tour:document.getElementById('vTour'),life:document.getElementById('vLife')};
   let last='land';
   // 탭끼리 자리 이어 주기 : 떠나는 탭의 지도 가운데를 들고 감 (내 땅에서 떠날 때는 고른 땅이 먼저)
   const fmt=(la,lo)=>`${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
   const subMap=k=>{try{return F[k]&&F[k].src&&F[k].contentWindow.__lmap}catch(e){return null}};
   const here=()=>{if(last!=='land'){const m=subMap(last);if(m){const c=m.getCenter();return fmt(c.lat,c.lng)}}
-    const p=window.S_parcel&&window.S_parcel();if(p&&p.center)return fmt(p.center[0],p.center[1]);
+    const p=window.S_parcel&&window.S_parcel();if(p&&p.center)return fmt(p.center[0],p.center[1])+',,pin';  // 고른 필지가 있으면 네 탭 모두 그 필지 (탭마다 「내 땅」 표시)
     if(window.__map){const c=window.__map.getCenter();return fmt(c.lat,c.lng)}return ''};
   // 보낸 자리로 옮겨 간 뒤의 지도 가운데를 적어 둠 → 그 탭에서 지도를 안 움직였으면 돌아올 때 내 땅도 그대로
-  const go=(k,at)=>{const f=F[k];if(!at)return;if(!f.src){f.src=`${k}.html?v=${PAGEV}#${at}`}else if(f.dataset.at!==at){try{f.contentWindow.location.hash=at}catch(e){}}f.dataset.at=at;
+  const go=(k,at)=>{const f=F[k];if(!at)return;
+    if(f.src&&f.dataset.at===at)return;   // 같은 자리를 다시 보내는 거면 그 탭 지도는 그대로 (기준 자리 _c0 도 그대로 → 거기서 옮긴 건 '옮김'으로 셈)
+    if(!f.src){f.src=`${k}.html?v=${PAGEV}#${at}`}else{try{f.contentWindow.location.hash=at}catch(e){}}f.dataset.at=at;
     f._c0=null;clearTimeout(f._t);f._t=setTimeout(()=>{const m=subMap(k);if(m)f._c0=m.getCenter()},2500)};
+  // 함께 보는 자리(P) 하나를 모든 탭이 같이 씀 : 떠나는 탭에서 사용자가 지도를 옮겼으면 그 자리로 바꾸고, 안 옮겼으면 그대로 둠
+  //   (아파트 탭은 시군구 단위로 보여서 가운데가 흐려지므로, 거기서 안 움직였으면 원래 자리를 그대로 다음 탭에 넘김)
+  const P={at:'',z:null};
+  // 다른 탭에서 옮겨 온 자리로 내 땅 지도를 따라 옮겼고, 그 뒤 내 땅에서 지도도 안 움직이고 필지도 새로 안 골랐으면 → 그 자리를 그대로 유지
+  let follow=null;const pnuNow=()=>{const p=window.S_parcel&&window.S_parcel();return p&&p.pnu||''};
+  const take=()=>{if(last==='land'){if(follow&&window.__map&&window.__map.getCenter().distanceTo(follow.c)<50&&pnuNow()===follow.pnu)return;follow=null;P.at=here();P.z=null;return}
+    const m=subMap(last),f=F[last];if(!m||!f._c0||m.getCenter().distanceTo(f._c0)<50)return;
+    const c=m.getCenter(),z=m.getZoom();P.at=fmt(c.lat,c.lng);P.z=last==='apt'?(z>=15?Math.min(z,19):13):Math.max(z,11)};
   const show=v=>{if(v===last){return}
-    if(v==='land'){const m=subMap(last),f=F[last];if(m&&window.__map&&!(f._c0&&m.getCenter().distanceTo(f._c0)<50)){const c=m.getCenter(),lm=window.__map,z=last==='apt'?Math.max(lm.getZoom(),13):Math.max(m.getZoom(),11);
-        if(lm.getCenter().distanceTo(c)>30||Math.abs(lm.getZoom()-z)>1)setTimeout(()=>{lm.invalidateSize();lm.setView(c,z)},0)}}
-    else{// 가볼 만한 곳 바로가기(사진·이름·더보기)로 왔으면 그 자리, 아니면 떠나는 탭 자리
-      const at=v==='tour'&&last==='land'&&window.__tourAt?window.__tourAt:here();window.__tourAt=null;go(v,at)}
+    take();
+    if(v==='land'){if(P.at&&P.z!==null&&window.__map){const [la,lo]=P.at.split(',').map(Number),c=L.latLng(la,lo),lm=window.__map;
+        if(lm.getCenter().distanceTo(c)>30||Math.abs(lm.getZoom()-P.z)>1)setTimeout(()=>{lm.invalidateSize();lm.setView(c,P.z)},0);follow={c,pnu:pnuNow()}}}
+    else{// 가볼 만한 곳 바로가기(사진·이름·더보기)로 왔으면 그 자리, 아니면 함께 보는 자리
+      const at=v==='tour'&&last==='land'&&window.__tourAt?window.__tourAt:(P.at||here());window.__tourAt=null;go(v,at)}
     last=v;[...bar.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
     for(const k in F)F[k].hidden=k!==v;
     if(v==='land'&&window.__map)setTimeout(()=>window.__map.invalidateSize(),0)};
@@ -1377,8 +1503,8 @@ document.addEventListener('click',e=>{const T=window.__T;if(!T)return;const t=e.
   else if(b=t.closest('.rvb'))T('로드뷰')},true);
 </script>
 <script>
-// 휴대폰을 세로로 들고 있으면 한 번만 "가로로 돌려 보세요" 안내
-(()=>{if(!window.__MOB||!__MOB())return;try{if(sessionStorage.getItem('sg_rot'))return;sessionStorage.setItem('sg_rot','1')}catch(e){}
+// 휴대폰을 세로로 들고 있으면 한 번만 (PC 창을 좁게 줄인 경우는 빼려고 손가락 화면일 때만) "가로로 돌려 보세요" 안내
+(()=>{if(!window.__MOB||!__MOB()||!matchMedia('(pointer:coarse)').matches)return;try{if(sessionStorage.getItem('sg_rot'))return;sessionStorage.setItem('sg_rot','1')}catch(e){}
   const d=document.createElement('div');d.className='rot';d.innerHTML='📱↻ 휴대폰을 가로로 돌리면 더 넓게 볼 수 있어요<button type="button" aria-label="닫기">✕</button>';
   document.body.appendChild(d);const x=()=>d.remove();d.querySelector('button').onclick=x;setTimeout(x,7000);addEventListener('orientationchange',x,{once:true})})();
 </script>
@@ -1405,6 +1531,13 @@ if(window.MARKET&&window.__map){window.__mkt=MARKET.layer(window.__map,document.
   let restoring=true;
   setTimeout(()=>{ID.forEach(id=>{const b=$b(id);if(b&&!b.hidden&&id in T&&T[id]!==on(id))b.click()});if('sat' in T&&T.sat!==sat()&&$b('bLayer'))$b('bLayer').click();restoring=false},600);
   [...ID,'bLayer'].forEach(id=>{const b=$b(id);if(b)b.addEventListener('click',()=>{if(!restoring)setTimeout(save,0)})})})();
+</script>
+<script>
+// 휴대폰(세로·가로)만 : 지도 단추가 안내 글을 가려서 줄임 — 전통시장은 늘 켜 두고 단추만 숨김, CCTV·일반/위성 단추는 빼고 위성으로 둠 (PC는 그대로)
+(()=>{if(!matchMedia('(max-width:860px),(max-height:520px)').matches)return;const $b=id=>document.getElementById(id);
+  setTimeout(()=>{const m=$b('bMkt');if(m&&m.getAttribute('aria-pressed')!=='true')m.click();
+    const l=$b('bLayer');if(l&&l.textContent.trim()==='위성')l.click();
+    ['bMkt','bCctv','bLayer'].forEach(id=>{const b=$b(id);if(b){b.hidden=true;b.style.display='none'}})},700)})();
 </script>
 <script>
 // 날씨 : 지도 칩 + 비·눈 그림 · 측량 칸에 비·눈 소식 안내
