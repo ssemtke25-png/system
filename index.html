@@ -81,19 +81,19 @@ h2{font-size:17px;margin:18px 0 8px}h2 small{font-size:13px;font-weight:400;colo
 .cost .dmode{display:flex;gap:4px;margin:0 0 8px}.dmode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;font-weight:800;font-size:14px;cursor:pointer;color:var(--mut)}.dmode button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.dealin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px;font-size:13.5px;color:var(--mut)}.cost .dealin input{flex:1;min-width:120px;max-width:220px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font-size:15px;font-weight:700;text-align:right;color:var(--ink)}.cost .dealin small{flex-basis:100%;font-size:12px}
 .crow{display:grid;grid-template-columns:104px 1fr;column-gap:8px;padding:6px 0;border-top:1px dashed var(--line);align-items:baseline}.crow span{color:var(--mut);font-size:13.5px}.crow b{font-size:17px}.crow small{grid-column:2;color:var(--mut);font-size:12px;line-height:1.5}
 #wxNote{overflow:hidden}#wxNote .wxm{float:right;width:54px;margin:-4px 0 0 8px}#wxNote .wxm .msc{width:54px;height:auto}
-.mscbox{text-align:center;padding:14px 12px 16px}.mscs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:4px}.msc{width:92px;height:auto}.mscs .msc:last-child{width:76px}
+.mscbox{text-align:center;padding:14px 12px 16px}.mscs .bae{width:44px;height:auto}.mscs{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:4px}.msc{width:92px;height:auto}.mscs .msc:nth-of-type(2){width:76px}
 .msct{display:block;font-size:17px;color:var(--ink);margin:2px 0 8px}.msct span{color:var(--red)}.mscl{text-align:left;display:inline-block;margin:0 0 8px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink)}.mscbox small{display:block;color:var(--mut);font-size:12px}
 .msc .wave{transform-origin:82px 104px;animation:mscw 1.6s ease-in-out infinite}@keyframes mscw{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(8deg)}}
 .mkt .mkr{padding:6px 0;border-top:1px solid var(--line,#e6e9ef);font-size:14px}.mkt .mkr:first-of-type{border-top:0}.mkt .mkr small{color:var(--mut)}.mkt .mki2{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 날씨 칩 : 넓은 화면은 찾기 버튼 옆 (검색 결과와 안 겹치게) · 좁은 화면은 검색칸 아래, 검색 결과가 위를 덮음 */
-@media(min-width:1280px){.wxchip,.wxmini{top:calc(12px + env(safe-area-inset-top))!important;left:548px!important}.wxchip{max-width:calc(100% - 640px)!important}}
+@media(min-width:1280px){.wxwrap,.wxmini{top:calc(12px + env(safe-area-inset-top))!important;left:548px!important}.wxwrap{max-width:calc(100% - 640px)!important}}
 .vsl{font-size:12px;color:var(--mut);margin:-4px 0 10px;padding-left:2px}.vsl b{color:#1f7a3a}.vsl.w b{color:#b5541c}
 .mymark{position:absolute;transform:translate(-50%,-150%);white-space:nowrap;background:#d7262b;color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.35)}.mkdist{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#7a1d10;border:1.5px solid #b23a1e;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px}
 .me{position:relative}.me b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#e60012;color:#fff;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .mscm{font-size:13px;font-weight:700;color:#b5541c;margin-bottom:2px}
 .mscs.hi .wave{animation:mscw .7s ease-in-out 5}
-.mscs.dance .msc{animation:mscd .45s ease-in-out 6;transform-origin:50% 100%}.mscs.dance .msc:last-child{animation-delay:.22s}@keyframes mscd{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}75%{transform:translateY(-4px) rotate(7deg)}}
-.mscs.pop .msc:last-child{animation:mscp .9s cubic-bezier(.3,1.6,.5,1) .3s both}@keyframes mscp{0%{transform:translateY(46px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.mscs.dance .msc{animation:mscd .45s ease-in-out 6;transform-origin:50% 100%}.mscs.dance .msc:nth-of-type(2){animation-delay:.22s}@keyframes mscd{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}75%{transform:translateY(-4px) rotate(7deg)}}
+.mscs.pop .msc:nth-of-type(2){animation:mscp .9s cubic-bezier(.3,1.6,.5,1) .3s both}@keyframes mscp{0%{transform:translateY(46px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.msc .wave,.mscs .msc{animation:none!important}}
 .hist{margin-top:0;border:0;border-top:1px dashed var(--line);border-radius:0;padding:10px 0}.hh2{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}.hh2>b{font-size:14px}
 .bars{display:flex;align-items:flex-end;gap:4px;height:70px;margin:6px 0 2px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.bar i{display:block;width:100%;max-width:26px;background:var(--ink);border-radius:4px 4px 0 0}.bar:last-child i{background:var(--red)}.bar{cursor:pointer}.bar.on i{background:var(--blue)}.bar small{font-size:11px;color:var(--mut)}
@@ -233,7 +233,7 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
   .search{top:calc(8px + env(safe-area-inset-top));left:8px;right:auto;width:min(360px,calc(100% - 150px))}.search input{height:36px;font-size:13.5px}.search button{height:36px;padding:0 10px}
   .hits{top:calc(48px + env(safe-area-inset-top));left:8px;right:auto;width:min(360px,calc(100% - 150px))}
   .refmark{top:calc(48px + env(safe-area-inset-top));left:8px;font-size:11px;padding:2px 8px}
-  .wxchip,.wxmini{transform:scale(.8);transform-origin:top left;top:calc(72px + env(safe-area-inset-top))!important;left:8px!important}
+  .wxwrap,.wxmini{transform:scale(.8);transform-origin:top left;top:calc(72px + env(safe-area-inset-top))!important;left:8px!important}
   .fabs{top:auto;bottom:calc(24px + env(safe-area-inset-bottom));right:8px;grid-template-columns:repeat(2,auto);gap:5px}
   .fab{height:32px;font-size:12px;padding:0 9px;border-radius:9px}.fab.ov{height:30px;font-size:12px}
   .tip{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px;padding:6px 10px;max-width:calc(100% - 200px)}
@@ -286,7 +286,7 @@ h2.sub2{font-size:14.5px;margin:6px 0 8px;color:var(--mut)}
   </div>
   <div class="side" id="side">
     <div class="sheethd" id="sheetHd"><div class="grab"></div><div class="shrow"><b id="shTitle">지도에서 내 땅을 콕 눌러 보세요</b><span id="shFee"></span></div></div>
-    <div class="toprow"><h1>내땅 보이소</h1><div class="tbtn"><button type="button" id="bBig" aria-pressed="false">가<b>가</b> 큰 글씨</button><button type="button" id="bInst" hidden>📲 홈 화면에 추가</button><button type="button" id="bQR" title="휴대폰으로 이어 보기">📱 휴대폰으로</button><a href="guide.html" id="bGuide" class="tlink" title="모든 기능 한눈에 보기">📖 전체 메뉴</a></div></div>
+    <div class="toprow"><h1>내땅 보이소</h1><div class="tbtn"><button type="button" id="bBig" aria-pressed="false">가<b>가</b> 큰 글씨</button><button type="button" id="bInst" hidden>📲 홈 화면에 추가</button><button type="button" id="bQR" title="휴대폰으로 이어 보기">📱 휴대폰으로</button><a href="guide.html" id="bGuide" class="tlink" title="모든 기능 한눈에 보기">📖 사이트맵</a></div></div>
     <nav class="tabs" aria-label="화면 고르기"><a href="./" aria-current="page">내 땅</a><a href="apt.html">아파트</a><a id="tlTour" href="tour.html">관광 <small class="en">Tour</small></a></nav>
     <div class="qrpop" id="qrPop" hidden><div id="qrImg"></div><b id="qrT">휴대폰 카메라로 찍어 보세요</b><span id="qrS"></span><button type="button" id="qrX" aria-label="닫기">✕</button></div>
     <p class="sub">지도에서 내 땅을 콕 누르면 공시지가·용도지역부터 측량 수수료, 신청하는 곳까지 알려 드려요.</p>
@@ -643,7 +643,7 @@ function gpHTML(){const n=window.__gpLast;return `<div class="empty mscbox"><div
 // 그림은 mascot.js (날씨에 따라 옷을 갈아입음 : 'wx' 이벤트로 받은 날씨)
 let WXK='';addEventListener('wx',e=>{const k=window.MASCOT?MASCOT.kind(e.detail.current.weather_code):'';if(k===WXK)return;WXK=k;if(!S.parcel&&$('landInfo'))$('landInfo').innerHTML=infoHTML()});
 let MSCANI=true;   // 춤·인사는 이 페이지에서 처음 한 번만
-function emptyHTML(){const M=window.MASCOT,g=M&&M.greet?M.greet():{},a=MSCANI&&g.cls;MSCANI=false;return `<div class="empty mscbox">${g.msg?`<div class="mscm">${g.msg}</div>`:''}<div class="mscs${a?' '+g.cls:''}">${M?M.malttuk(WXK,g.d)+M.ddangi(WXK,g.d):''}</div><b class="msct">지도에서 내 땅을 <span>콕!</span> 눌러 보세요</b>
+function emptyHTML(){const M=window.MASCOT,g=M&&M.greet?M.greet():{},a=MSCANI&&g.cls;MSCANI=false;return `<div class="empty mscbox">${g.msg?`<div class="mscm">${g.msg}</div>`:''}<div class="mscs${a?' '+g.cls:''}">${M?M.malttuk(WXK,g.d)+M.ddangi(WXK,g.d)+(M.bloom&&M.bloom()&&g.d!=='memorial'?M.crape():''):''}</div><b class="msct">지도에서 내 땅을 <span>콕!</span> 눌러 보세요</b>
   <ol class="mscl"><li>위 칸에 <b>지번·도로명·장소</b>를 넣어 찾거나</li><li>지도를 <b>확대</b>해서 땅을 바로 누르면</li><li>공시지가·용도지역·측량비·중개보수가 한 번에 나와요</li></ol>
   <small>같은 땅을 한 번 더 누르면 처음 화면으로 돌아와요</small></div>`}
 function infoHTML(){

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17203a">
-<meta name="description" content="내땅 보이소 전체 메뉴 안내 · 개인이 만든 비공식 사이트예요">
+<meta name="description" content="내땅 보이소 사이트맵 · 개인이 만든 비공식 사이트예요">
 <link rel="icon" href="icon-192.png">
-<title>전체 메뉴 · 내땅 보이소</title>
+<title>사이트맵 · 내땅 보이소</title>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9c8ced2a-d293-4dd0-8ed5-8567ce93b139"></script>
 <style>
 :root{--ink:#17203a;--mut:#5b6580;--line:#d9deea;--red:#d7262b;--blue:#2b6cb0}
@@ -28,12 +28,14 @@ ul{margin:0;padding-left:20px}li{margin:3px 0}
 b.k{color:var(--red)}
 dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{font-weight:700}dd{margin:0;color:#333}
 .foot{color:var(--mut);font-size:13px;margin-top:24px}
-@media (max-width:600px){h2{font-size:19px}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+/* 화면 사진 : 두 장씩 · 휴대폰은 한 장씩 · 누르면 크게 */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}.shots.p4{grid-template-columns:repeat(4,1fr)}.shots figcaption{font-size:12.5px;color:var(--mut);margin-top:3px}
+@media (max-width:600px){.shots{grid-template-columns:1fr}.shots.p4{grid-template-columns:1fr 1fr}h2{font-size:19px}dl{grid-template-columns:1fr}dt{margin-top:6px}}
 @media print{header{position:static}.go,.back{display:none}}
 </style>
 </head>
 <body>
-<header><h1><a href="./">내땅 보이소</a></h1><span class="sub" style="margin:0">전체 메뉴 안내</span><a class="back" href="./">← 지도로 돌아가기</a></header>
+<header><h1><a href="./">내땅 보이소</a></h1><span class="sub" style="margin:0">사이트맵</span><a class="back" href="./">← 지도로 돌아가기</a></header>
 <main>
 <p class="lead">기능이 많아져서 한곳에 모았어요. 위 칸(탭)은 <b>내 땅 · 아파트 · 관광 · 생활</b> 네 가지이고, 탭을 옮겨도 보던 자리가 이어져요.</p>
 <nav class="toc" aria-label="차례"><a href="#land">🗺️ 내 땅</a><a href="#apt">🏢 아파트</a><a href="#tour">🧭 관광</a><a href="#life">🏘️ 생활</a><a href="#etc">⚙️ 공통 기능</a><a href="#faq">❓ 알아 둘 점</a></nav>
@@ -41,6 +43,7 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <section id="land">
 <h2>🗺️ 내 땅 <a class="go" href="./">바로가기 →</a></h2>
 <p class="sub">지도에서 땅 한 필지를 누르거나 주소를 찾으면 오른쪽 칸에 정보가 나와요.</p>
+<div class="shots"><figure><a href="img/guide/land_home.webp" target="_blank" rel="noopener"><img src="img/guide/land_home.webp" alt="처음 화면 · 땅을 누르거나 위 칸에서 찾기" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>처음 화면 · 땅을 누르거나 위 칸에서 찾기</figcaption></figure><figure><a href="img/guide/land_info.webp" target="_blank" rel="noopener"><img src="img/guide/land_info.webp" alt="땅을 고르면 오른쪽에 땅 정보 · 공시지가 추이 · 용도지역" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>땅을 고르면 오른쪽에 땅 정보 · 공시지가 추이 · 용도지역</figcaption></figure></div>
 <h3>오른쪽 칸 네 묶음</h3>
 <dl>
 <dt>땅 정보</dt><dd>지목·면적·공시지가·용도지역, 도로명주소, 국가지점번호(땅 가운데), 로드뷰로 이 땅 보기</dd>
@@ -48,6 +51,7 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <dt>이 동네</dt><dd>가까운 전통시장과 가볼 만한 곳</dd>
 <dt>측량</dt><dd>무슨 일인지 고르면 맞는 측량 종류와 예상 수수료, 다음에 할 일, 신청하는 곳, 자주 묻는 질문</dd>
 </dl>
+<div class="shots p4"><figure><a href="img/guide/land_deal.webp" target="_blank" rel="noopener"><img src="img/guide/land_deal.webp" alt="실거래 · 땅값 변동률 · 중개보수·취득세 모의계산" loading="lazy" decoding="async" width="420" height="879"></a><figcaption>실거래 · 땅값 변동률 · 중개보수·취득세 모의계산</figcaption></figure><figure><a href="img/guide/land_town.webp" target="_blank" rel="noopener"><img src="img/guide/land_town.webp" alt="이 동네 · 가까운 전통시장과 가볼 만한 곳" loading="lazy" decoding="async" width="420" height="879"></a><figcaption>이 동네 · 가까운 전통시장과 가볼 만한 곳</figcaption></figure><figure><a href="img/guide/land_fee.webp" target="_blank" rel="noopener"><img src="img/guide/land_fee.webp" alt="측량 · 고르면 예상 수수료" loading="lazy" decoding="async" width="420" height="879"></a><figcaption>측량 · 고르면 예상 수수료</figcaption></figure><figure><a href="img/guide/land_apply.webp" target="_blank" rel="noopener"><img src="img/guide/land_apply.webp" alt="측량 · 물어볼 곳과 다음에 할 일" loading="lazy" decoding="async" width="420" height="879"></a><figcaption>측량 · 물어볼 곳과 다음에 할 일</figcaption></figure></div>
 <h3>지도 단추</h3>
 <ul>
 <li><b>용도지역 · 도시계획 · 지번</b> : 지도 위에 겹쳐 보기</li>
@@ -60,17 +64,20 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <li><b>📒 지점번호 수첩</b> (휴대폰) : 「내 위치」 상자나 지도를 길게 누른 곳의 국가지점번호를 이 휴대폰에만 저장해요. 누를 때만 저장하고 자동 기록은 없어요. 인터넷이 없어도 열려요 (<a href="gp.html">수첩 열기</a>)</li>
 <li><b>✏️ 지도에 분할선 긋기</b> : 땅을 나눌 선을 그어 보고 분할측량 수수료 계산</li>
 </ul>
+<div class="shots"><figure><a href="img/guide/land_grid.webp" target="_blank" rel="noopener"><img src="img/guide/land_grid.webp" alt="국가지점번호 · 격자 칸을 누르면 그 자리 번호와 뜻" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>국가지점번호 · 격자 칸을 누르면 그 자리 번호와 뜻</figcaption></figure><figure><a href="img/guide/land_split.webp" target="_blank" rel="noopener"><img src="img/guide/land_split.webp" alt="분할선 긋기 · 나뉜 면적과 분할측량 수수료" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>분할선 긋기 · 나뉜 면적과 분할측량 수수료</figcaption></figure></div>
 <h3>정리·공유</h3>
 <ul>
 <li><b>＋ 이 땅 담기</b> : 여러 필지를 모아 두고 한꺼번에 보기</li>
 <li><b>공유하기</b> : 고른 땅과 계산 내용을 링크로 보내기</li>
 <li><b>민원실용 요약</b> : 땅 요약과 측량 상담 메모를 한 장으로 보고 인쇄하기</li>
 </ul>
+<div class="shots"><figure><a href="img/guide/land_memo.webp" target="_blank" rel="noopener"><img src="img/guide/land_memo.webp" alt="민원실용 요약 · 땅 요약과 측량 상담 메모 한 장" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>민원실용 요약 · 땅 요약과 측량 상담 메모 한 장</figcaption></figure></div>
 </section>
 
 <section id="apt">
 <h2>🏢 아파트 <a class="go" href="apt.html">바로가기 →</a></h2>
 <p class="sub">국토교통부 아파트 실거래가 공개 자료(최근 5년)를 시군구별로 보여 줘요.</p>
+<div class="shots"><figure><a href="img/guide/apt_map.webp" target="_blank" rel="noopener"><img src="img/guide/apt_map.webp" alt="시군구 색칠 지도 · 누르면 거래 현황" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>시군구 색칠 지도 · 누르면 거래 현황</figcaption></figure><figure><a href="img/guide/apt_sat.webp" target="_blank" rel="noopener"><img src="img/guide/apt_sat.webp" alt="위성으로 보기" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>위성으로 보기</figcaption></figure><figure><a href="img/guide/apt_cmp.webp" target="_blank" rel="noopener"><img src="img/guide/apt_cmp.webp" alt="단지 비교 · 평당 가격 흐름" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>단지 비교 · 평당 가격 흐름</figcaption></figure></div>
 <ul>
 <li><b>지도 색</b> : 거래량 또는 평당 가격으로 시군구를 색칠 · 기간은 3개월·6개월·1년·기타</li>
 <li><b>시군구를 누르면</b> : 월별 거래량, 거래 많은 단지, 가장 비싼 거래, 최근 거래 · 단지 이름을 누르면 그 단지로</li>
@@ -85,11 +92,14 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <section id="tour">
 <h2>🧭 관광 <a class="go" href="tour.html">바로가기 →</a></h2>
 <p class="sub">한국관광공사 자료로 보는 관광지 지도예요. 지도를 옮기면 그 화면의 관광지가 목록에 나와요.</p>
+<div class="shots"><figure><a href="img/guide/tour_home.webp" target="_blank" rel="noopener"><img src="img/guide/tour_home.webp" alt="관광 첫 화면 · 찾기 칸과 안내" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>관광 첫 화면 · 찾기 칸과 안내</figcaption></figure><figure><a href="img/guide/tour_course.webp" target="_blank" rel="noopener"><img src="img/guide/tour_course.webp" alt="코스 짜기 · 경북 추천 코스와 내 코스" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>코스 짜기 · 경북 추천 코스와 내 코스</figcaption></figure><figure><a href="img/guide/tour_en.webp" target="_blank" rel="noopener"><img src="img/guide/tour_en.webp" alt="English ▾ · 외국어로 보기" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>English ▾ · 외국어로 보기</figcaption></figure><figure><a href="img/guide/tour_dokdo.webp" target="_blank" rel="noopener"><img src="img/guide/tour_dokdo.webp" alt="독도 바로 가기" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>독도 바로 가기</figcaption></figure></div>
 <ul>
+<li><b>🔍 찾기 칸</b> : 지번·도로명·장소·전통시장으로 바로 가기 · 카카오맵 길찾기 · 코스를 짜는 중이면 찾은 곳도 코스에 넣기</li>
+<li><b>지도의 빈 곳 누르기</b> : 그 자리 지번·도로명과 카카오맵 길찾기 · 코스를 짜는 중이면 코스에 넣기</li>
 <li><b>관광지 · 문화시설 · 레포츠 · 맛집</b> : 종류별로 켜고 끄기</li>
 <li><b>사진·점·목록을 누르면</b> : 소개글, 이용 시간·쉬는 날·요금, 가까운 공영주차장, 카카오맵 길찾기</li>
 <li><b>🏮 전통시장 · 🏝️ 독도</b> : 전통시장 표시, 독도로 바로 가기</li>
-<li><b>🚩 추천 코스</b> : 경북 시군별 하루 코스 · ✏️ 고쳐 쓰거나 <b>내 코스</b>를 새로 짜서 공유·인쇄</li>
+<li><b>🚩 코스 짜기</b> : 경북 시군별 추천 하루 코스 · ✏️ 고쳐 쓰거나 <b>내 코스</b>를 새로 짜서 공유·인쇄</li>
 <li><b>카카오맵으로 열기</b> : 코스 순서대로 카카오맵 길찾기로 넘기기 (거리와 시간이 나와요)</li>
 <li><b>🌐 English ▾</b> : 영어·일본어·중국어(간체·번체)로 관광지 이름·주소·소개 보기 · 소개글은 경북부터</li>
 </ul>
@@ -98,6 +108,7 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <section id="life">
 <h2>🏘️ 생활 <a class="go" href="life.html">바로가기 →</a></h2>
 <p class="sub">지도 가운데에서 가까운 생활시설을 거리순으로 보여 줘요. 반경은 500m · 1km · 2km.</p>
+<div class="shots"><figure><a href="img/guide/life_list.webp" target="_blank" rel="noopener"><img src="img/guide/life_list.webp" alt="반경 안 생활시설 · 누르면 가까운 곳 목록" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>반경 안 생활시설 · 누르면 가까운 곳 목록</figcaption></figure><figure><a href="img/guide/life_pop.webp" target="_blank" rel="noopener"><img src="img/guide/life_pop.webp" alt="이 동네 인구와 배정 초등학교" loading="lazy" decoding="async" width="1100" height="548"></a><figcaption>이 동네 인구와 배정 초등학교</figcaption></figure></div>
 <ul>
 <li><b>의료</b> : 약국, 의원, 병원, 동물병원</li>
 <li><b>장보기</b> : 편의점, 마트·슈퍼, 정육·반찬·과일</li>
@@ -110,12 +121,13 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 
 <section id="etc">
 <h2>⚙️ 공통 기능</h2>
+<div class="shots"><figure><a href="img/guide/common_qr.webp" target="_blank" rel="noopener"><img src="img/guide/common_qr.webp" alt="휴대폰으로 QR" loading="lazy" decoding="async" width="430" height="280" style="max-width:260px"></a><figcaption>📱 휴대폰으로 · QR을 찍으면 휴대폰에서 이어 보기</figcaption></figure></div>
 <ul>
 <li><b>가가 큰 글씨</b> : 글씨를 크게 (이 기기에 기억)</li>
 <li><b>📱 휴대폰으로</b> : 지금 화면을 QR로 휴대폰에서 이어 보기</li>
 <li><b>📲 홈 화면에 추가</b> : 앱처럼 바로 열기</li>
 <li><b>› 오른쪽 칸 접기</b> : 지도를 넓게 보기</li>
-<li><b>날씨</b> : 지도 위 날씨 칩, 비·눈 소식은 측량 칸에도 안내</li>
+<li><b>날씨</b> : 지도 위 날씨 칩 · 비·눈이 오면 지도에 빗줄기·눈송이가 내리고, 칩 아래 단추로 그림을 끄고 켤 수 있어요 · 비·눈 소식은 측량 칸에도 안내</li>
 <li><b>↺ 처음으로</b> : 고른 땅을 풀고 처음 화면으로</li>
 </ul>
 </section>
@@ -131,6 +143,6 @@ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{f
 <p class="foot">made by 지적이 · 개인이 만든 비공식 사이트예요</p>
 </section>
 </main>
-<script>window.__T=(n,d)=>{try{if(window.umami)umami.track(n,d)}catch(e){}};document.addEventListener('click',e=>{const a=e.target.closest('a.go');if(a)__T('전체 메뉴 바로가기',{곳:a.getAttribute('href')})})</script>
+<script>window.__T=(n,d)=>{try{if(window.umami)umami.track(n,d)}catch(e){}};document.addEventListener('click',e=>{const a=e.target.closest('a.go');if(a)__T('사이트맵 바로가기',{곳:a.getAttribute('href')})})</script>
 </body>
 </html>
