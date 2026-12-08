@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내땅 보이소</title>
+<meta name="description" content="개인이 만든 비공식 사이트예요">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+<style>
+:root{--bg:#fff;--ink:#17203a;--mut:#5b6580;--line:#d9deea;--panel:#f4f6fb;--red:#d7262b;--blue:#1f4fbf}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;display:flex;flex-direction:column}
+button,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:18px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0}header h1 a{color:inherit;text-decoration:none}
+.tabs{display:flex;gap:2px}
+.tabs a{padding:7px 14px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+html.embed header{display:none}
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+html.embed .filters{padding-right:450px}
+.filters label{font-size:13px;color:var(--mut);font-weight:700;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hint{color:var(--mut);font-size:13px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+main{transition:grid-template-columns .25s}.sidetog{position:absolute;z-index:900;right:0;top:50%;transform:translateY(-50%);width:26px;height:64px;border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:#fff;color:var(--ink);font-size:22px;font-weight:900;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.12)}body.sideoff main{grid-template-columns:minmax(0,1fr) 0!important}body.sideoff aside{visibility:hidden;padding:0!important;border:0!important}@media (max-width:860px) and (orientation:portrait){.sidetog{display:none}}@media (orientation:landscape) and (max-width:1000px){main{grid-template-columns:minmax(0,1fr) 360px!important}}
+
+.mapbox{position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#eef1f6}
+.note{position:absolute;z-index:500;left:50%;top:14px;transform:translateX(-50%);background:rgba(23,32,58,.92);color:#fff;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.bm{display:flex;box-shadow:0 2px 8px rgba(0,0,0,.2);border-radius:8px;overflow:hidden}.bm button{border:0;background:#fff;padding:7px 14px;font-weight:700;cursor:pointer;color:var(--mut)}.bm button+button{border-left:1px solid var(--line)}.bm button[aria-pressed=true]{background:var(--ink);color:#fff}
+aside{overflow-y:auto;border-left:1px solid var(--line);padding:14px 18px 28px}
+.lfm{display:flex;justify-content:center;margin:2px 0 4px}.lfm .msc{width:96px;height:auto}.lfm:empty{display:none}
+.where{font-size:19px;font-weight:900;margin:0}.where small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+h3{font-size:15px;margin:18px 0 6px;display:flex;justify-content:space-between;align-items:baseline}h3 small{font-weight:400;color:var(--mut);font-size:12px}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.kd{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.kd:hover{background:var(--panel)}.kd[aria-pressed=true]{background:#fff4f4;box-shadow:inset 3px 0 0 var(--red)}
+.kd .e{font-size:18px;width:24px;text-align:center}.kd b{font-size:14px}.kd small{display:block;color:var(--mut);font-size:12px}.kd .n{margin-left:auto;font-weight:900;font-size:16px}
+.kd.zero{opacity:.45}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{border-bottom:1px solid var(--line);padding:6px 4px}td.r{text-align:right;white-space:nowrap;color:var(--mut)}
+.lst tr{cursor:pointer}.near{margin:2px 0 14px;border-top:2px solid var(--ink)}.nr{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}.nr span{color:var(--mut);white-space:nowrap}.nr b{font-weight:600}.lst tr.on td{background:#fff1f1}.lx{margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:1px 7px;font-size:12px;color:var(--mut);cursor:pointer;vertical-align:2px}.lx:hover{color:var(--ink);border-color:var(--ink)}.me{position:relative}.me b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#e60012;color:#fff;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}.pm span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid;font-size:14px;line-height:1;box-shadow:0 1px 5px rgba(0,0,0,.45)}.znote{font-size:12px;color:var(--mut);margin:4px 0 0}.lst a.tel{font-size:12px;color:var(--mut);text-decoration:none}.lst a.tel:hover{text-decoration:underline}.lst tr:hover td{background:var(--panel)}
+.pop .big{font-size:24px;font-weight:900}.pop .sx{color:var(--mut);font-size:13px}
+.bars{margin-top:8px}.bar{display:grid;grid-template-columns:96px 1fr 72px;align-items:center;gap:8px;font-size:12.5px;margin:3px 0}.bar>span:first-child{white-space:nowrap}
+.bar i{display:block;height:12px;border-radius:0 3px 3px 0;background:#1b64be}.bar span{color:var(--mut)}.bar b{text-align:right;font-weight:700}
+.empty{color:var(--mut);padding:20px 0}
+.foot{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.6}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.em{font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.leaflet-container{font:inherit}
+.mtabs{display:none}
+@media (max-width:860px) and (orientation:portrait){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{display:none}
+  .filters{padding:8px 12px;gap:8px}
+  main{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden!important}
+  .mapbox{flex:none;height:46dvh!important}
+  aside{flex:1;min-height:0;overflow-y:auto!important;border-left:0;border-top:1px solid var(--line);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .mtabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1300;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+  .mtabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;font-size:20px;line-height:1;text-decoration:none;color:var(--mut)}
+  .mtabs a span{font-size:11.5px;font-weight:700}.mtabs a[aria-current=page]{color:var(--ink)}.mtabs a[aria-current=page] span{color:var(--red)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  header{padding:2px 10px;gap:10px;flex-wrap:nowrap}header h1{font-size:15px}.tabs a{padding:4px 10px;font-size:13px;border-bottom-width:2px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 8px;gap:6px}.filters>*{white-space:nowrap;flex:none}html.embed .filters{padding-right:calc(min(264px,33vw) + 8px)}
+  .filters label,.filters .hint{display:none}.seg button{padding:3px 8px;font-size:12.5px}
+  main{grid-template-columns:minmax(0,1fr) min(264px,33vw)!important}aside{padding:8px 12px 20px}
+  .kd{padding:4px 2px}.kd .e{font-size:15px}.kd b{font-size:12.5px}.kd small{font-size:11px}.kd .n{font-size:14px}
+  aside{zoom:.8}
+}
+.en{font-weight:600;font-size:.78em;opacity:.7;margin-left:3px;letter-spacing:.01em}.osmn{position:absolute;z-index:550;left:50%;bottom:44px;transform:translateX(-50%);background:#fff7e0;color:#6b4300;border:1px solid #f2c94c;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);max-width:calc(100% - 24px);text-align:center}.mypin b{position:absolute;left:0;top:0;transform:translate(-50%,-170%);background:#d7262b;color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}.mypin i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#d7262b;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.kld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:900;pointer-events:none;font-weight:700;color:#1b2340;text-shadow:0 0 4px #fff}.kld svg{width:72px;height:auto;animation:khop .9s ease-in-out infinite}@keyframes khop{50%{transform:translateY(-9px)}}
+.lfw svg{width:40px;height:auto;vertical-align:middle;transform-origin:50% 90%;animation:lsway 1.4s ease-in-out infinite}@keyframes lsway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.kld svg,.lfw svg{animation:none}}
+.leaflet-container a.leaflet-popup-close-button{width:34px;height:34px;font:28px/32px Tahoma,Verdana,sans-serif;color:#555}.leaflet-container a.leaflet-popup-close-button:hover{color:#111;background:#f1f3f8;border-radius:0 12px 0 10px}.leaflet-popup-content{margin-right:36px}
+.arv{margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:13px;min-width:230px}.arh{display:flex;align-items:center;gap:6px;margin-bottom:4px}.arh small{color:#888;flex:1}.arvr{border:1px solid #cfd4dc;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1;padding:0}.arvr.spin{animation:arsp 1s linear infinite}@keyframes arsp{to{transform:rotate(360deg)}}.arl{list-style:none;margin:0;padding:0}.arl li{display:flex;align-items:baseline;gap:6px;padding:4px 0;border-bottom:1px dashed #eceef2}.arl li:last-child{border-bottom:0}.arl .bn{font-weight:800;color:#008a17;min-width:36px}.arl .bt{color:#8a8f98;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.arl .bw{margin-left:auto;text-align:right;white-space:nowrap}.arl .bw em{font-style:normal;font-weight:800;color:#1b2340}.arl .bw em.soon{color:#e03131}.arl li.off .bn{color:#9aa0a8}.arl li.off .bw{color:#aab0b8;font-size:12px}.arvm{border:0;background:none;color:#1a5fd0;font-weight:700;cursor:pointer;padding:4px 0;font-size:12px}.arx{margin:4px 0;color:#666}.arvn{color:#999;font-size:11px;display:block;margin-top:2px}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9c8ced2a-d293-4dd0-8ed5-8567ce93b139"></script>
+<script>window.__T=(n,d)=>{try{if(window.umami)umami.track(n,d)}catch(e){}}</script>
+</head>
+<body>
+<header>
+  <h1><a href="./" title="내땅 보이소 처음 화면으로">내땅 보이소</a></h1>
+  <nav class="tabs" aria-label="화면 고르기"><a href="./">내 땅</a><a href="apt.html">아파트</a><a href="tour.html">관광 <small class="en">Tour</small></a><a href="life.html" aria-current="page">생활</a></nav>
+</header>
+<div class="filters">
+  <span><label>반경</label><span class="seg" id="fR"><button data-v="500">500m</button><button data-v="1000" aria-pressed="true">1km</button><button data-v="2000">2km</button></span></span>
+  <span class="hint">지도를 누르면 그 자리 기준으로 다시 세요</span>
+</div>
+<nav class="mtabs" aria-label="화면 고르기"><a href="./">🗺️<span>내 땅</span></a><a href="apt.html">🏢<span>아파트</span></a><a href="tour.html">🧭<span>관광 <small class="en">Tour</small></span></a><a href="life.html" aria-current="page">🏘️<span>생활</span></a></nav>
+<main>
+  <div class="mapbox"><button type="button" class="sidetog" id="bSide" aria-label="오른쪽 칸 접기" title="오른쪽 칸 접기/펴기">›</button><div id="map" role="application" aria-label="생활 시설 지도"></div><div class="note" id="note" hidden></div></div>
+  <aside>
+    <div class="lfm" id="lfm"></div>
+    <p class="where" id="where">지도를 눌러 주세요<small>누른 자리 반경 안의 생활 시설과 동네 인구를 보여 드려요</small></p>
+    <div id="out"></div>
+    <div class="foot">개인이 공개 자료로 만든 비공식 안내 사이트예요 · 약국·병의원 : 건강보험심사평가원 · 생활 시설 : 소상공인시장진흥공단 상가(상권)정보 · 버스정류장·노선 : 국토교통부 · 공영주차장 : 전국주차장정보표준데이터(요금·운영시간은 현장 확인) · 어린이집 : 보육통합정보시스템(정원·현원은 자료 기준일 값) · 전철역(지하철·광역철도) : 국가철도공단 역사정보 · 관공서·경찰·소방 : 행정안전부 공통POI · 학교 : 교육부 학교기본정보(2026.10.) · 통학구역 : 한국교육시설안전원 학구도(2026.9.) · 인구 : 행정안전부 주민등록 인구(행정동)<br>거리는 직선거리예요 · 가게 영업 여부·진료시간은 바뀔 수 있어요 · 응급할 땐 <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 ↗</a></div>
+  </aside>
+</main>
+<script src="config.js"></script>
+<script src="mascot.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY=(window.VWORLD_KEY||'').trim();
+// 종류 : 순서대로 보여 줌
+const KD=[['pharm','💊','약국','#ec4647'],['clinic','🩺','의원','#f47230'],['hosp','🏥','병원','#d7262b'],['conv','🏪','편의점','#00b894'],['mart','🛒','마트·슈퍼','#257de0'],['food','🥩','정육·반찬·과일','#6a4ce2'],
+  ['bus','🚌','버스정류장','#008a17'],['park','🅿️','공영주차장','#2f6fde'],['kid','👶','어린이집','#e8590c'],['subway','🚇','전철역','#0e3d7e'],['school','🏫','학교','#1e8a5a'],['gov','🏛️','관공서','#5b4bd6'],['police','👮','경찰','#1d4ed8'],['fire','🚒','소방','#dc2626'],['academy','📚','학원','#f2a600'],['fitness','🏋️','헬스·필라테스','#ee7fac'],['laundry','👕','세탁·빨래방','#5b6580'],['vet','🐾','동물병원','#8b5a2b'],['fuel','⛽','주유·충전','#333']];
+const KM=Object.fromEntries(KD.map(k=>[k[0],k]));
+const map=L.map('map',{zoomControl:true,minZoom:7,maxZoom:19}).setView([36.5759,128.5056],15);window.__lmap=map;
+if(window.ResizeObserver){let rq=0;new ResizeObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>map.invalidateSize({pan:false}))}).observe(document.getElementById('map'))}
+const TO={maxZoom:19,attribution:'브이월드',referrerPolicy:'no-referrer',updateWhenIdle:true,keepBuffer:1};
+const BASE=KEY?L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${KEY}/Base/{z}/{y}/{x}.png`,TO):null;
+const SAT=KEY?L.layerGroup([L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${KEY}/Satellite/{z}/{y}/{x}.jpeg`,TO),L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${KEY}/Hybrid/{z}/{y}/{x}.png`,TO)]).addTo(map):null;
+// 브이월드 지도 그림이 줄줄이 안 오면 오픈스트리트맵으로 바탕만 보여 줌 (키 필요 없음) · 브이월드가 살아나면 저절로 되돌아감
+{let bad=0,osm=null,bn=null;
+  const on=()=>{if(osm)return;osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,zIndex:0,attribution:'© OpenStreetMap'}).addTo(map);
+    bn=document.createElement('div');bn.className='osmn';bn.textContent='브이월드 지도가 지금 오지 않아 오픈스트리트맵으로 보여 드려요 · 목록·정보는 그대로 쓸 수 있어요';document.querySelector('.mapbox').appendChild(bn)},
+    off=()=>{if(!osm)return;map.removeLayer(osm);osm=null;if(bn)bn.remove()};
+  // 오류 없이 그림만 끝없이 기다리는 경우(브이월드 멈춤 · 예전에 본 곳은 남은 그림이 떠서 멀쩡해 보임)도 8초 지나 안 온 그림이 있으면 비상 지도로
+  const w=l=>{if(!l)return;let k=0,h=null;const arm=()=>{clearTimeout(h);const k0=k;h=setTimeout(()=>{if(map.hasLayer(l)&&Object.values(l._tiles||{}).some(t=>t.current&&!t.loaded))on()},8000)};l.on('tileload',()=>{k++;bad=0;off()}).on('tileerror',()=>{if(++bad>=8)on()}).on('loading',arm).on('load',()=>clearTimeout(h));if(map.hasLayer(l))arm()};
+  if(KEY){w(BASE);SAT.getLayers().forEach(w)}}
+{const c=L.control({position:'topright'});c.onAdd=()=>{const d=L.DomUtil.create('div','bm');d.innerHTML='<button type="button" data-m="b" aria-pressed="false">일반</button><button type="button" data-m="s" aria-pressed="true">위성</button>';
+  L.DomEvent.disableClickPropagation(d);d.onclick=e=>{const b=e.target.closest('button');if(!b||!KEY)return;const s=b.dataset.m==='s';if(s){map.removeLayer(BASE);SAT.addTo(map)}else{map.removeLayer(SAT);BASE.addTo(map)}[...d.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return d};c.addTo(map)}
+map.attributionControl.setPrefix(false);
+const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+const C={},cell=(d,k)=>C[d+k]||(C[d+k]=get(`data/life/${d}/${k}.json`).then(x=>x||[]));
+let SUB=null,POP=null,POST=null,SCH=null,POI=null;
+const G=20,R0=6371000,rad=Math.PI/180;
+const dist=(la,lo,y,x)=>{const dy=(y-la)*rad,dx=(x-lo)*rad*Math.cos(la*rad);return R0*Math.sqrt(dx*dx+dy*dy)};
+const dk=m=>m<1000?Math.round(m)+'m':(m/1000).toFixed(1)+'km';
+const S={r:1000,at:null,kind:null,res:null};
+const circ=L.circle([0,0],{radius:1000,color:'#c81e25',weight:3,opacity:.95,fillColor:'url(#lifeRG)',fillOpacity:1,interactive:false}),cen=L.marker([0,0],{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[40,52],iconAnchor:[20,50],html:'<svg viewBox="0 0 40 52" width="40" height="52"><ellipse cx="20" cy="49" rx="8" ry="3" fill="rgba(0,0,0,.35)"/><path d="M20 48C20 48 4 30 4 18a16 16 0 0 1 32 0c0 12-16 30-16 30z" fill="#e60012" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6.5" fill="#fff"/></svg><b>여기</b>'})});
+const ML=L.layerGroup().addTo(map);
+function rg(){const sv=circ._path&&circ._path.ownerSVGElement;if(!sv||sv.querySelector('#lifeRG'))return;const N='http://www.w3.org/2000/svg',d=document.createElementNS(N,'defs'),g=document.createElementNS(N,'radialGradient');g.id='lifeRG';
+  [[0,.02],[.7,.08],[1,.24]].forEach(([o,a])=>{const st=document.createElementNS(N,'stop');st.setAttribute('offset',o);st.setAttribute('stop-color','#e02a31');st.setAttribute('stop-opacity',a);g.appendChild(st)});d.appendChild(g);sv.insertBefore(d,sv.firstChild)}
+async function run(la,lo){S.at=[la,lo];if(window.MASCOT&&MASCOT.tree)$('where').innerHTML=`<span class="lfw">${MASCOT.tree('')}</span> 가까운 곳을 찾는 중…`;circ.setLatLng(S.at).setRadius(S.r).addTo(map);rg();cen.setLatLng(S.at).addTo(map);
+  $('out').innerHTML='<p class="empty">세는 중…</p>';
+  const dLat=S.r/111000,dLon=S.r/(111000*Math.cos(la*rad)),ks=[];
+  for(let i=Math.floor((la-dLat)*G);i<=Math.floor((la+dLat)*G);i++)for(let j=Math.floor((lo-dLon)*G);j<=Math.floor((lo+dLon)*G);j++)ks.push(i+'_'+j);
+  const [st0,bu,pk,kd]=await Promise.all([Promise.all(ks.map(k=>cell('s',k))).then(a=>a.flat()),Promise.all(ks.map(k=>cell('b',k))).then(a=>a.flat()),Promise.all(ks.map(k=>cell('p',k))).then(a=>a.flat()),Promise.all(ks.map(k=>cell('k',k))).then(a=>a.flat())]);
+  const st=st0.concat(pk,kd);   // 어린이집(k 칸)도 같은 모양 [이름, 'kid', 경도, 위도, 전화, 설명]   // 공영주차장(p 칸)은 생활 시설과 같은 모양 [이름, 'park', 경도, 위도, 전화, 설명]
+  SUB=SUB||await get('data/life/subway.json')||[];POST=[];   /* 우체국 : 좌표 자료를 공식 도로명주소 위치정보로 다시 만들 때까지 쉬어요 */SCH=SCH||((await get('data/life/school.json'))||{}).rows||[];POI=POI||((await get('data/life/poi.json'))||{}).rows||[];S.zone=await zoneAt(la,lo);POP=POP||await get('data/life/pop.json');
+  const res={};KD.forEach(k=>res[k[0]]=[]);
+  // 같은 이름이 30m 안에 겹치면 하나로 (자료에 중복 등록된 가게)
+  const sd=new Set();for(const r of st){const d=dist(la,lo,r[3],r[2]);if(d>S.r||!res[r[1]])continue;const k=r[1]+r[0]+Math.round(r[2]*3000)+'_'+Math.round(r[3]*3000);if(sd.has(k))continue;sd.add(k);res[r[1]].push({n:r[0],x:r[2],y:r[3],d,t:r[4]||'',s:r[5]||''})}
+  const bs=new Map();for(const r of bu){const d=dist(la,lo,r[2],r[1]);if(d<=S.r){const k=r[0]+Math.round(d/30);if(bs.has(k)){const o=bs.get(k);if(r[3])o.s=[...new Set([...(o.s?o.s.split(' · '):[]),...r[3].split(' · ')])].join(' · ');if(r[4]&&(!o.c||o.c===r[5])){o.c=r[5];o.id=[...new Set([...(o.id?o.id.split('|'):[]),...String(r[4]).split('|')])].filter(Boolean).join('|')}continue}const o={n:r[0],x:r[1],y:r[2],d,s:r[3]||'',id:r[4]?String(r[4]):'',c:r[5]?String(r[5]):''};bs.set(k,o);res.bus.push(o)}}
+  for(const r of POST){const d=dist(la,lo,r[3],r[2]);if(d<=Math.max(S.r,3000))res.post.push({n:r[0],t:r[1],x:r[2],y:r[3],d,far:d>S.r})}
+  for(const r of SCH){const d=dist(la,lo,r[3],r[2]);if(d<=Math.max(S.r,3000))res.school.push({n:r[0],s:r[1]+'·'+r[4],g:r[1][0],x:r[2],y:r[3],d,far:d>S.r})}
+  for(const r of POI){if(!res[r[1]])continue;const d=dist(la,lo,r[3],r[2]);if(d<=Math.max(S.r,3000))res[r[1]].push({n:r[0],t:r[4],x:r[2],y:r[3],d,far:d>S.r})}
+  // 지하철 : 반경 밖이어도 3km까지는 보여 줌 · 같은 이름 역(환승역)은 하나로 합치고 노선을 모음
+  const sm={};for(const r of SUB){const d=dist(la,lo,r[3],r[2]);if(d>Math.max(S.r,3000))continue;const k=r[0];
+    if(!sm[k])sm[k]={n:r[0]+'역',ls:[],x:r[2],y:r[3],d};const o=sm[k];r[1].split(' · ').forEach(l=>{if(!o.ls.includes(l))o.ls.push(l)});if(d<o.d){o.d=d;o.x=r[2];o.y=r[3]}}
+  for(const o of Object.values(sm))res.subway.push({n:o.n,s:o.ls.join(' · '),x:o.x,y:o.y,d:o.d,far:o.d>S.r});
+  for(const k in res)res[k].sort((a,b)=>a.d-b.d);S.res=res;S.near=await nearAll(la,lo,res);window.__T&&__T('생활 세기',{반경:S.r});draw()}
+// 배정 초등학교 : 통학구역(학구도) 안에 누른 자리가 들어가는지
+const ZC={};const pip=(x,y,rings)=>{let ins=false;for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins};
+async function zoneAt(la,lo){const k=Math.floor(la*10)+'_'+Math.floor(lo*10);if(!(k in ZC))ZC[k]=await get(`data/life/zone/${k}.json`);
+  if(!ZC[k])return null;return ZC[k].filter(z=>z[3].some(p=>pip(lo,la,p)))}
+// 이 자리에서 : 꼭 필요한 곳까지 거리 (좋다·나쁘다 없이 사실만) · 반경 밖이면 15km까지 찾아봄
+const NK=[['conv','편의점'],['bus','버스정류장'],['pharm','약국'],['clinic','의원'],['mart','마트'],['school','초등학교'],['hosp','병원'],['subway','전철역']];
+async function nearAll(la,lo,res){const out={},miss=[];
+  for(const [k] of NK){const L=k==='school'?res.school.filter(r=>r.g==='초'):res[k];if(L&&L.length)out[k]=L[0];else miss.push(k)}
+  if(k_far(miss,'school')){let b=null;for(const r of SCH){if(r[1][0]!=='초')continue;const d=dist(la,lo,r[3],r[2]);if(d<=15000&&(!b||d<b.d))b={n:r[0],x:r[2],y:r[3],d}}if(b)out.school=b}
+  for(const [k,A,ix] of [['post',POST,[3,2]],['subway',SUB,null]])if(k_far(miss,k)){if(k==='subway'){for(const o of (res.subway||[]))if(!out.subway||o.d<out.subway.d)out.subway=o;continue}
+    let b=null;for(const r of A){const d=dist(la,lo,r[ix[0]],r[ix[1]]);if(d<=15000&&(!b||d<b.d))b={n:r[0],x:r[ix[1]],y:r[ix[0]],d}}if(b)out[k]=b}
+  const sk=miss.filter(k=>['conv','pharm','clinic','mart','hosp','bus'].includes(k)&&!out[k]);
+  for(let ring=1;ring<=4&&sk.some(k=>!out[k]);ring++){const ci=Math.floor(la*G),cj=Math.floor(lo*G),ks=[];
+    for(let i=ci-ring;i<=ci+ring;i++)for(let j=cj-ring;j<=cj+ring;j++)if(Math.max(Math.abs(i-ci),Math.abs(j-cj))===ring)ks.push(i+'_'+j);
+    const [st,bu]=await Promise.all([Promise.all(ks.map(k=>cell('s',k))).then(a=>a.flat()),Promise.all(ks.map(k=>cell('b',k))).then(a=>a.flat())]);
+    for(const r of st)if(sk.includes(r[1])){const d=dist(la,lo,r[3],r[2]);if(d<=15000&&(!out[r[1]]||d<out[r[1]].d))out[r[1]]={n:r[0],x:r[2],y:r[3],d}}
+    if(sk.includes('bus'))for(const r of bu){const d=dist(la,lo,r[2],r[1]);if(d<=15000&&(!out.bus||d<out.bus.d))out.bus={n:r[0],x:r[1],y:r[2],d}}}
+  return out}
+function k_far(miss,k){return miss.includes(k)}
+const walkMin=d=>Math.max(1,Math.round(d*1.2/80)),carMin=d=>Math.max(1,Math.round(d*1.3/500));
+function nearHTML(){const N=S.near;if(!N)return '';const w=[],m=[],c=[],no=[];
+  for(const [k,lab] of NK){const r=N[k];if(!r){if(k!=='subway')no.push(lab);continue}
+    (r.d<=500?w:r.d<=1500?m:c).push([r.d,`${lab} ${r.d<=1500?walkMin(r.d):carMin(r.d)}분`])}
+  [w,m,c].forEach(a=>{a.sort((x,y)=>x[0]-y[0]);a.splice(0,a.length,...a.map(x=>x[1]))});
+  const ln=(ic,t,a)=>a.length?`<div class="nr"><span>${ic} ${t}</span><b>${a.join(' · ')}</b></div>`:'';
+  return `<h3>이 자리에서 <small>가장 가까운 곳까지 · 직선거리로 어림한 시간</small></h3><div class="near">${ln('🚶','걸어서',w)}${ln('🚶','조금 걸으면',m)}${ln('🚗','차로',c)}${no.length?`<div class="nr"><span>　</span><b style="color:var(--mut);font-weight:400">15km 안에 없음 : ${no.join(' · ')}</b></div>`:''}</div>`}
+// 버스 실시간 도착 : config.js 의 BUS_URL(서울 중계 함수 supabase/bus-arrival.ts)에 정류장ID를 물어봄 · 키는 함수 쪽에만 있음
+// 실시간 도착 받기 : 같은 정류장은 20초 동안 다시 묻지 않음 (말풍선 다시 열면 바로 나옴) · 마우스를 올리면 미리 물어 둠
+const BC=new Map();
+function busGet(c,id,fresh){const k=c+':'+id,o=BC.get(k);if(!fresh&&o&&Date.now()-o.t<20000)return o.p;const hd={};
+  if(window.SUPABASE_ANON){hd.apikey=SUPABASE_ANON;hd.Authorization='Bearer '+SUPABASE_ANON}
+  const t0=performance.now(),p=fetch(BUS_URL+'?city='+encodeURIComponent(c)+'&node='+encodeURIComponent(id),{headers:hd,signal:AbortSignal.timeout?AbortSignal.timeout(18000):undefined}).then(x=>x.json())
+    .then(j=>{console.log('실시간 도착',c,id,Math.round(performance.now()-t0)+'ms');return j}).catch(e=>{console.warn('실시간 도착 못 받음',id,e);BC.delete(k);return null});
+  if(BC.size>300)BC.clear();BC.set(k,{t:Date.now(),p});return p}
+function busQ(ids,cs){const I=String(ids).split('|'),C=String(cs).split('|'),P=I.map((id,i)=>[C[i]||C[0],id]).filter(x=>x[1]),Q=[],qc=new Set();
+  for(const x of P)if(Q.length<3&&!qc.has(x[0])){qc.add(x[0]);Q.push(x)}for(const x of P)if(Q.length<3&&!Q.includes(x))Q.push(x);return Q}   // 도시마다 하나씩 먼저 (최대 3곳)
+function busPre(ids,cs){if(ids&&cs&&window.BUS_URL)busQ(ids,cs).forEach(([c,id])=>busGet(c,id))}
+async function arv(r,pp){const el=document.getElementById('arv');if(!el)return;const Q=busQ(r.id,r.c),rs=Q.map(()=>undefined),fresh=!!arv.fresh;arv.fresh=false;
+  let left=Q.length;Q.forEach(([c,id],i)=>busGet(c,id,fresh).then(j=>{rs[i]=j;left--;if(document.body.contains(el))draw()}));   // 먼저 온 도시부터 바로 그림 (느린 도시를 기다리지 않음)
+  function draw(){if(left&&rs.every(j=>j===undefined))return;
+  const A=[],seen=new Set();rs.forEach(j=>(j&&j.list||[]).forEach(b=>{const q=b.no+'_'+b.t;if(!seen.has(q)){seen.add(q);A.push(b)}}));A.sort((a,b)=>a.t-b.t);
+  const tm=new Date().toTimeString().slice(0,5),bad=!left&&rs.every(j=>!j||j.error);
+  // 한 줄에 노선 하나 : 오고 있는 노선이 위 (가까운 순) · 지나는 노선 중 지금 오는 차가 없는 건 아래에 "도착 정보 없음"
+  const key=t=>String(t).replace(/^(농어촌|일반|좌석|간선|지선|마을|급행|광역|순환|직행|시내|시외|공항|심야|맞춤)\s*/,'').replace(/\s+/g,'').toUpperCase();
+  const R=(r.s?r.s.split(' · '):[]).map(t=>{const m=t.match(/^(\S+)\s+(.+)$/);return{lab:t,ty:m&&!/\d/.test(m[1])?m[1]:'',no:m&&!/\d/.test(m[1])?m[2]:t,k:key(t)}});
+  const used=new Set(),rows=[];
+  for(const b of A){const k=key(b.no),hit=R.find(x=>x.k===k);if(used.has(k)){const pr=rows.find(x=>x.k===k);if(pr&&!pr.nx)pr.nx=b;continue}used.add(k);rows.push({k,no:hit?hit.no:b.no,ty:hit?hit.ty:(b.tp||'').replace(/버스$/,''),b})}
+  for(const x of R)if(!used.has(x.k)){used.add(x.k);rows.push({k:x.k,no:x.no,ty:x.ty})}
+  const when=b=>b.t<60?'<em class="soon">곧 도착</em>':`<em>${Math.round(b.t/60)}분</em>${b.n?` · ${b.n}정류장 전`:''}`;
+  const line=x=>{const m=String(x.no).match(/^([^\[]+)\[(.+)\]$/),no=m?m[1]:x.no,sub=[x.ty,m&&m[2]].filter(Boolean).join(' · ');   // 401[농성동맞춤노선(평일,오전)] → 번호는 크게, 괄호 안은 작게
+    return `<li${x.b?'':' class="off"'}><span class="bn">${esc(no)}</span>${sub?`<small class="bt">${esc(sub)}</small>`:''}<span class="bw">${x.b?when(x.b)+(x.nx?`<small> · 다음 ${Math.max(1,Math.round(x.nx.t/60))}분</small>`:''):'도착 정보 없음'}</span></li>`};
+  const N=8,more=rows.length-N;
+  el.innerHTML=`<div class="arh"><b>🚌 실시간 도착</b><small>${tm} 기준${left?' · 더 받는 중…':''}</small><button type="button" class="arvr" title="다시 보기" aria-label="다시 보기">↻</button></div>`
+    +(bad?'<p class="arx">실시간 정보를 받지 못했어요</p>':rows.length?`<ul class="arl">${rows.slice(0,N).map(line).join('')}</ul>`+(more>0?`<ul class="arl arm" hidden>${rows.slice(N).map(line).join('')}</ul><button type="button" class="arvm">노선 ${more}개 더 보기 ▾</button>`:''):'<p class="arx">지금 오고 있는 버스 정보가 없어요</p>')
+    +'<small class="arvn">버스 위치로 어림한 시간이에요</small>';
+  el.querySelector('.arvr').onclick=()=>{el.querySelector('.arvr').classList.add('spin');pp&&pp.update();arv(r,pp)};
+  const mb=el.querySelector('.arvm');if(mb)mb.onclick=()=>{const u=el.querySelector('.arm');u.hidden=!u.hidden;mb.textContent=u.hidden?`노선 ${more}개 더 보기 ▾`:'접기 ▴';pp&&pp.update()};
+  pp&&pp.update()}}
+// 팝업 : 이름·종류·전화 · 거리 · 길찾기 · 로드뷰 (목록·지도 아이콘 어디를 눌러도 같음)
+function popR(r){const k=encodeURIComponent(r.n),AR=!!(r.id&&r.c&&window.BUS_URL);
+  const pb=document.createElement('div');   // 말풍선 내용은 글이 아니라 요소로 넣음 : 글로 넣으면 pp.update() 때마다 처음 글로 되돌아가서 실시간 도착이 '불러오는 중'에 머묾
+  pb.innerHTML=`<b>${esc(r.n)}</b>${r.s?(S.kind==='bus'?(AR?'':'<br><small>🚌 '+esc((a=>a.length>12?a.slice(0,12).join(' · ')+' 외 '+(a.length-12)+'개 노선':r.s)(r.s.split(' · ')))+'</small>'):' <small>'+esc(r.s)+'</small>'):''}<br>${r.t?`☎ <a href="tel:${esc(r.t)}">${esc(r.t)}</a><br>`:''}${r.d!=null?dk(r.d)+' · ':''}<a href="https://map.kakao.com/link/to/${k},${r.y},${r.x}" target="_blank" rel="noopener">카카오맵 길찾기 ↗</a><br><a class="rvl" href="https://map.kakao.com/link/roadview/${r.y},${r.x}" data-t="${esc(r.n)}" data-lb="${esc(r.n)}">📷 로드뷰로 보기</a>${AR?'<div class="arv" id="arv">🚌 실시간 도착 불러오는 중…</div>':''}`;
+  const pp=L.popup({offset:[0,-6]}).setLatLng([r.y,r.x]).setContent(pb).openOn(map);if(AR)arv(r,pp);
+  document.querySelectorAll('.lst tr.on').forEach(t=>t.classList.remove('on'));if(r.i!=null){const t=document.querySelector(`.lst tr[data-i="${r.i}"]`);if(t)t.classList.add('on')}}
+function zoneHTML(){const Z=S.zone;if(!Z||!S.at)return '';const [la,lo]=S.at;
+  if(!Z.length)return `<h3>배정 초등학교 <small>통학구역 밖이에요</small></h3><p class="znote">학구도 자료 기준이에요 · 실제 배정은 교육지원청에 꼭 확인하세요.</p>`;
+  const sch=z=>z[2].map(c=>({n:c[0],x:c[1],y:c[2],d:dist(la,lo,c[2],c[1])}));
+  const one=Z.filter(z=>z[1]!=='1'),both=Z.filter(z=>z[1]==='1'&&!/일방/.test(z[0])),opt=Z.filter(z=>z[1]==='1'&&/일방/.test(z[0]));
+  const base=z=>{const L=sch(z),f=L.find(r=>z[0].startsWith(r.n.replace(/등학교$/,'')));return f?[f]:L.sort((a,b)=>a.d-b.d).slice(0,1)};   // 일방 : 이름 맨 앞 학교가 기본 학교
+  const main=[],seen=new Set();for(const z of (one.length?one:both.length?both:opt))for(const r of (one.length||both.length?sch(z):base(z)))if(!seen.has(r.n)){seen.add(r.n);main.push(r)}
+  main.sort((a,b)=>a.d-b.d);
+  const tag=!one.length&&both.length?' <small style="color:var(--mut)">공동 통학구역 · 둘 중 고를 수 있어요</small>':'';
+  const ex=[];for(const z of [...(one.length?both:[]),...opt])for(const r of sch(z))if(!seen.has(r.n)){seen.add(r.n);ex.push(r)}
+  ex.sort((a,b)=>a.d-b.d);
+  const exl=ex.length?`<p class="znote">공동(일방) 통학구역에도 들어 있어서, 원하면 ${ex.slice(0,4).map(r=>`${esc(r.n.replace(/등학교$/,''))} ${dk(r.d)}`).join(' · ')}${ex.length>4?` 외 ${ex.length-4}곳`:''}에도 다닐 수 있어요.</p>`:'';
+  const nm=(one.length?one:both.length?both:opt).map(z=>z[0].length>18?z[0].replace(/(초).*(공동)/,'$1 등 $2'):z[0]).join(' · ');
+  return `<h3>배정 초등학교</h3><table class="lst zn"><tbody>${main.map(r=>`<tr data-z="${r.y},${r.x}"><td>${esc(r.n)}${tag}</td><td class="r">${dk(r.d)}</td></tr>`).join('')}</tbody></table><p class="znote">${esc(nm)} · 실제 배정은 교육지원청에 꼭 확인하세요.</p>${exl}`}
+function popHTML(){if(!POP||!S.at)return '';const [la,lo]=S.at;let best=null,bd=1e18;for(const r of POP.rows){const d=dist(la,lo,r[13],r[12]);if(d<bd){bd=d;best=r}}
+  if(!best||bd>15000)return '';const [code,sd,sg,emd,t,m,f,a0,a1,a2,a3,a4]=best,mx=Math.max(a0,a1,a2,a3,a4),ym=String(POP.ym||'').slice(0,7).replace('-','.');
+  const bar=(lab,v)=>`<div class="bar"><span>${lab}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${v.toLocaleString()} <small style="color:var(--mut);font-weight:400">${(v/t*100).toFixed(1)}%</small></b></div>`;
+  return `<h3>이 동네 인구 <small>${esc(sg)} ${esc(emd)} · ${ym} 주민등록</small></h3><div class="pop"><span class="big">${t.toLocaleString()}명</span> <span class="sx">남 ${m.toLocaleString()} · 여 ${f.toLocaleString()}</span>
+    <div class="bars">${bar('영유아 0~5세',a0)}${bar('학령 6~17세',a1)}${bar('청년 18~39세',a2)}${bar('중장년 40~64세',a3)}${bar('노년 65세 이상',a4)}</div></div>`}
+function draw(){const res=S.res;if(!res)return;
+  {const t=$('lfm');if(t)t.innerHTML=''}
+  $('where').innerHTML=`반경 ${dk(S.r)} 안<small>누른 자리에서 직선거리 · 다른 곳을 누르면 다시 세요</small>`;
+  const kinds=KD.filter(([k])=>!(['gov','police','fire'].includes(k)&&!(POI&&POI.length))).map(([k,e,lab])=>{const L2=res[k].filter(x=>!x.far),n=L2.length,near=res[k][0];
+    return `<button type="button" class="kd${n?'':' zero'}" data-k="${k}" aria-pressed="${S.kind===k}"><span class="e">${e}</span><span><b>${lab}</b><small>${k==='school'&&n?['초','중','고'].map(g=>g+' '+L2.filter(x=>x.g===g).length).join(' · '):near?'가장 가까운 곳 '+dk(near.d):'없음'}</small></span><span class="n">${n}</span></button>`}).join('');
+  let list='';if(S.kind){const [k,e,lab]=KM[S.kind],L2=res[S.kind].slice(0,40);
+    list=`<h3>${e} ${lab} <button type="button" class="lx" aria-label="목록 닫기">닫기 ✕</button><small>가까운 순 ${L2.length}곳${res[S.kind].length>40?' / '+res[S.kind].length:''}${['subway','post','school','gov','police','fire'].includes(S.kind)?' · 3km까지':''}</small></h3><table class="lst"><tbody>${L2.map((r,i)=>`<tr data-i="${i}"><td>${esc(r.n)}${r.s?` <small style="color:var(--mut)">${esc(r.s.length>46?r.s.slice(0,46)+'…':r.s)}</small>`:''}${r.t?`<br><a class="tel" href="tel:${esc(r.t)}">${esc(r.t)}</a>`:''}</td><td class="r">${dk(r.d)}</td></tr>`).join('')||'<tr><td>반경 안에 없어요</td></tr>'}</tbody></table>`}
+  $('out').innerHTML=`${nearHTML()}<h3>생활 시설 <small>누르면 지도에 표시</small></h3><div class="kinds">${kinds}</div>${list}${zoneHTML()}${popHTML()}`;
+  ML.clearLayers();if(S.kind){const col=KM[S.kind][3];const em=KM[S.kind][1],L3=res[S.kind].slice(0,200);L3.forEach((r,i)=>L.marker([r.y,r.x],{icon:L.divIcon({className:'pm',iconSize:[30,30],iconAnchor:[15,15],html:`<span style="border-color:${col}">${em}</span>`})}).bindTooltip(`${esc(r.n)} · ${dk(r.d)}`).on('mouseover',()=>busPre(r.id,r.c)).on('click',()=>popR({...r,i})).addTo(ML));
+    if(S.fit&&L3.length){S.fit=false;const vb=map.getBounds(),near=L3.filter(r=>!r.far).slice(0,6);if(near.length&&!near.some(r=>vb.contains([r.y,r.x]))){map.fitBounds(L.latLngBounds([S.at,...near.map(r=>[r.y,r.x])]).pad(.25),{maxZoom:17})}}}}
+$('out').addEventListener('click',e=>{if(e.target.closest('.lx')){S.kind=null;draw();return}const b=e.target.closest('.kd');if(b){S.kind=S.kind===b.dataset.k?null:b.dataset.k;S.fit=!!S.kind;window.__T&&S.kind&&__T('생활 종류',{종류:KM[S.kind][2]});draw();return}
+  if(e.target.closest('a.tel'))return;const zt=e.target.closest('.zn tr[data-z]');if(zt){const [y,x]=zt.dataset.z.split(',').map(Number);map.setView([y,x],Math.max(map.getZoom(),16));popR({n:zt.cells[0].firstChild.textContent,x,y});return}const tr=e.target.closest('.lst tr[data-i]');if(tr&&S.kind){const r=S.res[S.kind][+tr.dataset.i];map.setView([r.y,r.x],Math.max(map.getZoom(),17));popR({...r,i:+tr.dataset.i})}});
+$('fR').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('fR').children].forEach(x=>x.setAttribute('aria-pressed',x===b));S.r=+b.dataset.v;if(S.at){run(...S.at);map.fitBounds(circ.getBounds(),{padding:[20,20]})}};
+map.on('click',e=>{window.__sideOpen&&__sideOpen();run(e.latlng.lat,e.latlng.lng)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a||!/^https?:/i.test(a.href)||a.host===location.host)return;if(window.KAKAO_JS_KEY&&a.matches('.rvb,.rvl'))return;e.preventDefault();const w=window.open(a.href,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=a.href},true);
+// 내 땅 탭에서 고른 필지 : 이 탭에도 같은 자리에 「내 땅」 표시
+let MYP=null;const myPin=ll=>{if(MYP){map.removeLayer(MYP);MYP=null}if(ll)MYP=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:3000,icon:L.divIcon({className:'mypin',html:'<b>내 땅</b><i></i>',iconSize:[0,0]})}).addTo(map)};
+const goHash=()=>{const q=decodeURIComponent(location.hash.slice(1)).split(','),p=q.map(Number);if(p.length<2||!p.slice(0,2).every(isFinite))return false;const pin=q[3]==='pin';myPin(pin?[p[0],p[1]]:null);map.setView([p[0],p[1]],pin?16:15);run(p[0],p[1]);return true};
+addEventListener('hashchange',goHash);
+if(!goHash()){$('note').hidden=false;$('note').textContent='지도를 누르면 그 자리 반경 안의 생활 정보를 세어 드려요';map.once('click',()=>$('note').hidden=true)}
+})();
+
+// 오른쪽 칸 접기·펴기 (내 땅 탭과 같은 방식)
+{const b=document.getElementById('bSide');const set=off=>{document.body.classList.toggle('sideoff',off);b.textContent=off?'‹':'›';b.setAttribute('aria-label',off?'오른쪽 칸 펴기':'오른쪽 칸 접기');setTimeout(()=>window.__lmap&&window.__lmap.invalidateSize(),280)};b.onclick=e=>{e.stopPropagation();set(!document.body.classList.contains('sideoff'))};window.__sideOpen=()=>{if(document.body.classList.contains('sideoff'))set(false)};}   // 접어 둔 채로 지도에서 무엇을 누르면 칸을 다시 펴서 보여 줌
+</script>
+<script src="school.js"></script>
+<script src="dokdo.js"></script>
+<script>if(window.DOKDO&&window.__lmap)DOKDO.layer(window.__lmap)</script>
+<script>if(window.SCHOOL&&window.__lmap)SCHOOL.layer(window.__lmap,null,{on:true})</script>
+<script>{const t=document.getElementById('lfm');if(t&&window.MASCOT&&MASCOT.tree)t.innerHTML=MASCOT.tree('')}</script>
+<script src="sig.js"></script>
+<script src="rv.js"></script>
+</body>
+</html>
