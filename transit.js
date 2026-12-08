@@ -29,10 +29,10 @@ function addBus(r){const k='b'+r[1]+','+r[2]+r[0];if(drawn.has(k))return;drawn.a
 function addSub(s){const k='s'+s.n;if(drawn.has(k))return;drawn.add(k);
   const m=L.marker([s.y,s.x],{icon:IS,keyboard:false,zIndexOffset:500});
   if(!MOB())m.bindTooltip('🚇 '+esc(s.n),{direction:'top',offset:[0,-6]});
-  const SA=!!(window.BUS_URL&&inSeoul(s.x,s.y));if(SA)m.on('mouseover',()=>subGet(s.n));
-  m.on('click',()=>{const pb=document.createElement('div');pb.innerHTML=`<div class="trp"><b class="tn">${esc(s.n)}</b><span class="tk sub">🚇 전철역</span>${s.l?`<div class="trs">${esc(s.l)}</div>`:''}${SA?'<div class="arv">🚇 실시간 도착 불러오는 중…</div>':''}</div>`;
+  const LT=isLocalMetro(s.l);  const SA=!!(window.BUS_URL&&inSeoul(s.x,s.y));if(SA)m.on('mouseover',()=>subGet(s.n));
+  m.on('click',()=>{const pb=document.createElement('div');pb.innerHTML=`<div class="trp"><b class="tn">${esc(s.n)}</b><span class="tk sub">🚇 전철역</span>${s.l?`<div class="trs">${esc(s.l)}</div>`:''}${SA?'<div class="arv">🚇 실시간 도착 불러오는 중…</div>':''}${LT?'<div class="arv">🚇 열차 시간표 불러오는 중…</div>':''}</div>`;
     const pp=L.popup(MOB()?{maxWidth:innerWidth-180,minWidth:Math.min(200,innerWidth-180),autoPanPaddingTopLeft:[12,80],autoPanPaddingBottomRight:[118,20],offset:[0,-8]}:{maxWidth:320,autoPanPadding:[20,20],offset:[0,-8]}).setLatLng([s.y,s.x]).setContent(pb).openOn(map);
-    if(SA)subArv(s.n,pb.querySelector('.arv'),pp)});
+    if(SA)subArv(s.n,pb.querySelector('.arv'),pp);if(LT)sttArv(s.n,s.l,pb.querySelector('.arv'),pp)});
   G.addLayer(m)}
 // 실시간 도착 : 생활 탭과 같은 모양 (노선 하나에 한 줄 · 오는 노선이 위)
 // 실시간 도착 받기 : 같은 정류장은 20초 동안 다시 묻지 않음 (말풍선 다시 열면 바로 나옴) · 마우스를 올리면 미리 물어 둠
@@ -59,6 +59,25 @@ async function subArv(n,el,pp,fresh){const j=await busGet('SUBWAY',n,fresh);if(!
     +(!j||j.error?'<p class="arx">실시간 정보를 받지 못했어요</p>':rows.length?`<ul class="arl">${rows.map(line).join('')}</ul>`:'<p class="arx">지금 오고 있는 열차 정보가 없어요</p>')
     +'<small class="arvn">서울시 지하철 도착 정보예요 (서울 구간 역만)</small>';
   el.querySelector('.arvr').onclick=e=>{e.stopPropagation();e.preventDefault();el.querySelector('.arvr').classList.add('spin');subArv(n,el,pp,true)};
+  pp.update()}
+// 지방 도시철도 (부산·대구·대전·광주·김해) : 시간표 파일로 '다음 열차'를 계산 (실시간 아님)
+const isLocalMetro=l=>/부산|대구|대전|광주|김해/.test(String(l||''));
+const STT={};
+async function sttArv(n,lines,el,pp){const u='data/life/stt/'+encodeURIComponent(n)+'.json';
+  const j=await (STT[u]=STT[u]||fetch(u).then(r=>r.ok?r.json():null).catch(()=>null));if(!document.body.contains(el))return;
+  const cs=String(lines||'').match(/부산|대구|대전|광주|김해/g)||[],now=new Date(),dw=now.getDay(),dk=dw===6?'2':dw===0?'3':'1',cur=now.getHours()*60+now.getMinutes();
+  const mn=t=>{let m=+t.slice(0,2)*60+ +t.slice(2,4);if(m<180)m+=1440;return m};   // 새벽 0~3시 열차는 다음날로
+  const rows=[];
+  for(const x of (j&&j.L)||[]){if(cs.length&&!cs.some(c=>x.ln.includes(c)))continue;
+    const k=x.d[dk]?dk:x.d['1']?'1':Object.keys(x.d)[0];if(!k)continue;const T=x.d[k],E=x.e[k]||[];const nx=[];
+    for(let i=0;i<T.length&&nx.length<2;i++){const m=mn(T[i]);if(m>=cur)nx.push({m,t:T[i],to:x.dn[E[i]]||''})}
+    rows.push({ln:x.ln.replace(/도시철도\s*/,''),ud:x.ud==='U'?'상행':'하행',nx})}
+  rows.sort((a,b)=>a.ln.localeCompare(b.ln,'ko')||(a.nx[0]?a.nx[0].m:9e9)-(b.nx[0]?b.nx[0].m:9e9));
+  const hm=t=>t.slice(0,2)+':'+t.slice(2,4);
+  const line=r=>{const a=r.nx[0],b=r.nx[1];return `<li${a?'':' class="off"'}><span class="bn" style="color:#0e3d7e">${esc(r.ln)}</span><small class="bt">${esc(a&&a.to?a.to+'행':r.ud)}</small><span class="bw">${a?(a.m-cur<1?'<em class="soon">곧 출발</em>':`<em>${a.m-cur}분</em>`)+`<small> (${hm(a.t)})</small>`+(b?`<small> · 다음 ${b.m-cur}분</small>`:''):'오늘 운행 끝'}</span></li>`};
+  el.innerHTML=`<div class="arh"><b>🚇 열차 시간표</b><small>${now.toTimeString().slice(0,5)} 기준 · ${dk==='1'?'평일':dk==='2'?'토요일':'일요일·공휴일'}</small></div>`
+    +(rows.length?`<ul class="arl">${rows.map(line).join('')}</ul>`:'<p class="arx">이 역 시간표가 아직 없어요</p>')
+    +'<small class="arvn">시간표 기준이라 실제 도착과 다를 수 있어요 · 공휴일은 요일 기준으로 보여요</small>';
   pp.update()}
 async function arv(r,el,pp){const Q=busQ(r[4],r[5]),rs=Q.map(()=>undefined),fresh=!!arv.fresh;arv.fresh=false;
   let left=Q.length;Q.forEach(([c,id],i)=>busGet(c,id,fresh).then(j=>{rs[i]=j;left--;if(document.body.contains(el))draw()}));   // 먼저 온 도시부터 바로 그림 (느린 도시를 기다리지 않음)

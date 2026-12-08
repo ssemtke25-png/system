@@ -215,6 +215,25 @@ async function subArv(n,el,pp,fresh){const j=await busGet('SUBWAY',n,fresh);if(!
     +'<small class="arvn">서울시 지하철 도착 정보예요 (서울 구간 역만)</small>';
   el.querySelector('.arvr').onclick=e=>{e.stopPropagation();e.preventDefault();el.querySelector('.arvr').classList.add('spin');subArv(n,el,pp,true)};
   pp.update()}
+// 지방 도시철도 (부산·대구·대전·광주·김해) : 시간표 파일로 '다음 열차'를 계산 (실시간 아님)
+const isLocalMetro=l=>/부산|대구|대전|광주|김해/.test(String(l||''));
+const STT={};
+async function sttArv(n,lines,el,pp){const u='data/life/stt/'+encodeURIComponent(n)+'.json';
+  const j=await (STT[u]=STT[u]||fetch(u).then(r=>r.ok?r.json():null).catch(()=>null));if(!document.body.contains(el))return;
+  const cs=String(lines||'').match(/부산|대구|대전|광주|김해/g)||[],now=new Date(),dw=now.getDay(),dk=dw===6?'2':dw===0?'3':'1',cur=now.getHours()*60+now.getMinutes();
+  const mn=t=>{let m=+t.slice(0,2)*60+ +t.slice(2,4);if(m<180)m+=1440;return m};   // 새벽 0~3시 열차는 다음날로
+  const rows=[];
+  for(const x of (j&&j.L)||[]){if(cs.length&&!cs.some(c=>x.ln.includes(c)))continue;
+    const k=x.d[dk]?dk:x.d['1']?'1':Object.keys(x.d)[0];if(!k)continue;const T=x.d[k],E=x.e[k]||[];const nx=[];
+    for(let i=0;i<T.length&&nx.length<2;i++){const m=mn(T[i]);if(m>=cur)nx.push({m,t:T[i],to:x.dn[E[i]]||''})}
+    rows.push({ln:x.ln.replace(/도시철도\s*/,''),ud:x.ud==='U'?'상행':'하행',nx})}
+  rows.sort((a,b)=>a.ln.localeCompare(b.ln,'ko')||(a.nx[0]?a.nx[0].m:9e9)-(b.nx[0]?b.nx[0].m:9e9));
+  const hm=t=>t.slice(0,2)+':'+t.slice(2,4);
+  const line=r=>{const a=r.nx[0],b=r.nx[1];return `<li${a?'':' class="off"'}><span class="bn" style="color:#0e3d7e">${esc(r.ln)}</span><small class="bt">${esc(a&&a.to?a.to+'행':r.ud)}</small><span class="bw">${a?(a.m-cur<1?'<em class="soon">곧 출발</em>':`<em>${a.m-cur}분</em>`)+`<small> (${hm(a.t)})</small>`+(b?`<small> · 다음 ${b.m-cur}분</small>`:''):'오늘 운행 끝'}</span></li>`};
+  el.innerHTML=`<div class="arh"><b>🚇 열차 시간표</b><small>${now.toTimeString().slice(0,5)} 기준 · ${dk==='1'?'평일':dk==='2'?'토요일':'일요일·공휴일'}</small></div>`
+    +(rows.length?`<ul class="arl">${rows.map(line).join('')}</ul>`:'<p class="arx">이 역 시간표가 아직 없어요</p>')
+    +'<small class="arvn">시간표 기준이라 실제 도착과 다를 수 있어요 · 공휴일은 요일 기준으로 보여요</small>';
+  pp.update()}
 async function arv(r,pp){const el=document.getElementById('arv');if(!el)return;const Q=busQ(r.id,r.c),rs=Q.map(()=>undefined),fresh=!!arv.fresh;arv.fresh=false;
   let left=Q.length;Q.forEach(([c,id],i)=>busGet(c,id,fresh).then(j=>{rs[i]=j;left--;if(document.body.contains(el))draw()}));   // 먼저 온 도시부터 바로 그림 (느린 도시를 기다리지 않음)
   function draw(){if(left&&rs.every(j=>j===undefined))return;
@@ -241,8 +260,9 @@ async function arv(r,pp){const el=document.getElementById('arv');if(!el)return;c
 function popR(r){const k=encodeURIComponent(r.n),AR=!!(r.id&&r.c&&window.BUS_URL);
   const pb=document.createElement('div');   // 말풍선 내용은 글이 아니라 요소로 넣음 : 글로 넣으면 pp.update() 때마다 처음 글로 되돌아가서 실시간 도착이 '불러오는 중'에 머묾
   pb.innerHTML=`<b>${esc(r.n)}</b>${r.s?(S.kind==='bus'?(AR?'':'<br><small>🚌 '+esc((a=>a.length>12?a.slice(0,12).join(' · ')+' 외 '+(a.length-12)+'개 노선':r.s)(r.s.split(' · ')))+'</small>'):' <small>'+esc(r.s)+'</small>'):''}<br>${r.t?`☎ <a href="tel:${esc(r.t)}">${esc(r.t)}</a><br>`:''}${r.d!=null?dk(r.d)+' · ':''}<a href="https://map.kakao.com/link/to/${k},${r.y},${r.x}" target="_blank" rel="noopener">카카오맵 길찾기 ↗</a><br><a class="rvl" href="https://map.kakao.com/link/roadview/${r.y},${r.x}" data-t="${esc(r.n)}" data-lb="${esc(r.n)}">📷 로드뷰로 보기</a>${AR?'<div class="arv" id="arv">🚌 실시간 도착 불러오는 중…</div>':''}`;
+  const LT=S.kind==='subway'&&isLocalMetro(r.s);if(LT){const d=document.createElement('div');d.className='arv';d.textContent='🚇 열차 시간표 불러오는 중…';pb.appendChild(d)}
   const SA=S.kind==='subway'&&window.BUS_URL&&inSeoul(r.x,r.y);if(SA){const d=document.createElement('div');d.className='arv';d.textContent='🚇 실시간 도착 불러오는 중…';pb.appendChild(d)}
-  const pp=L.popup({offset:[0,-6]}).setLatLng([r.y,r.x]).setContent(pb).openOn(map);if(AR)arv(r,pp);if(SA)subArv(r.n,pb.querySelector('.arv'),pp);
+  const pp=L.popup({offset:[0,-6]}).setLatLng([r.y,r.x]).setContent(pb).openOn(map);if(AR)arv(r,pp);if(SA)subArv(r.n,pb.querySelector('.arv'),pp);if(LT)sttArv(r.n,r.s,pb.querySelector('.arv'),pp);
   document.querySelectorAll('.lst tr.on').forEach(t=>t.classList.remove('on'));if(r.i!=null){const t=document.querySelector(`.lst tr[data-i="${r.i}"]`);if(t)t.classList.add('on')}}
 function zoneHTML(){const Z=S.zone;if(!Z||!S.at)return '';const [la,lo]=S.at;
   if(!Z.length)return `<h3>배정 초등학교 <small>통학구역 밖이에요</small></h3><p class="znote">학구도 자료 기준이에요 · 실제 배정은 교육지원청에 꼭 확인하세요.</p>`;
