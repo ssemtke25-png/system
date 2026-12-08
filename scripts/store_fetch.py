@@ -168,6 +168,8 @@ def from_file():
         PC = {k: v.most_common(1)[0][0] for k, v in pc.items() if v.most_common(1)[0][1] >= 0.98 * sum(v.values())}   # 여러 도시가 같이 쓰는 앞글자(TSB·GGB 등)는 빼고
         out = []
         import re
+        try: ARS = json.load(gzip.open(os.path.join(SRCD, 'seoul_ars.json.gz'), 'rt'))   # 서울 정류소 ID → 정류소번호 (서울시 버스정류소 위치정보)
+        except Exception: ARS = {}
         FAKE = re.compile(r'(?i)^b?test|테스트|가상정류|\(가상|가상\)|미정차|^차고지')   # 버스회사가 시험용으로 넣은 정류장 : test·테스트·(가상)·가상정류소·미정차 (가상리 같은 진짜 동네 이름은 그대로)
         fake = 0
         for r in rows:
@@ -182,7 +184,15 @@ def from_file():
             if len(r) > 4 and r[3] and r[4]:   # 실시간 도착용 : [이름, 경도, 위도, 버스번호('' 가능), 정류장ID('|'로 여럿), 도시코드]
                 if len(o) == 3: o.append('')
                 ids = str(r[3]).split('|'); cs = [PC.get(i[:3], str(r[4])) for i in ids]
-                o += [str(r[3]), '|'.join(cs) if len(set(cs)) > 1 else cs[0]]   # 도시코드도 ID 순서대로 ('|'), 모두 같으면 하나만
+                # 서울 정류장은 TAGO에 도착 정보가 없음 → 서울 정류소번호(ARS 5자리)로 바꿔 '도시코드 SEOUL'로 둠 (서울 버스 API로 물어봄)
+                pr = []
+                for i, c in zip(ids, cs):
+                    a = ARS.get(re.sub(r'^[A-Z]+', '', i)) if (c == '11' or i.startswith('SEB')) else None
+                    q = (a, 'SEOUL') if a else (i, c)
+                    if q not in pr: pr.append(q)
+                if any(c == 'SEOUL' for _, c in pr): pr = [q for q in pr if q[1] != '11']   # 번호를 찾았으면 TAGO 서울 ID는 뺌 (물어도 빈 답)
+                ids = [q[0] for q in pr]; cs = [q[1] for q in pr]
+                o += ['|'.join(ids), '|'.join(cs) if len(set(cs)) > 1 else cs[0]]   # 도시코드도 ID 순서대로 ('|'), 모두 같으면 하나만
             out.append(o)
         # 같은 이름 정류장이 40m 안에 다른 도시 자료로 따로 있으면(대구·칠곡처럼 두 도시 자료에 같은 정류장이 각각 들어 있음) 하나로 합침 · 같은 도시 안의 길 건너 정류장은 그대로 둠 : 노선·ID·도시코드를 모음
         import math
