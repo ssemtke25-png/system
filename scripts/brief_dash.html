@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경북 부동산 통계</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecf2;overflow:hidden}
+body{font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#141c2e}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#fbfcfe;transform-origin:50% 50%}
+header{position:absolute;left:0;top:0;width:1600px;height:74px;background:#fff;color:#141c2e;border-bottom:1px solid #dfe3ec;box-shadow:0 2px 0 #d6202b;display:flex;align-items:center;padding:0 28px;gap:30px}
+header h1{cursor:pointer;font-size:25px;letter-spacing:-.01em;white-space:nowrap}header h1 small{font-size:15px;font-weight:400;color:#5b6478;margin-left:10px}
+nav{display:flex;height:74px;margin-left:10px}
+nav button{font:700 19px "맑은 고딕",sans-serif;color:#8b93a7;background:none;border:0;padding:0 26px;cursor:pointer;border-bottom:5px solid transparent;height:74px}
+nav button.on{color:#1a2b4c;border-bottom-color:#d6202b}
+.sel{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:17px}
+.sel b{font-size:22px;color:#1a2b4c}
+.sel button{font:15px "맑은 고딕",sans-serif;background:#1a2b4c;color:#fff;border:0;padding:6px 12px;cursor:pointer}
+/* 왼쪽 숫자 */
+#kpi{position:absolute;left:28px;top:96px;width:350px}
+#kpi .k{padding:14px 0 14px;border-bottom:1px solid #e1e5ee}
+#kpi .k:first-child{padding-top:4px}
+#kpi .t{font-size:16px;color:#5b6478}
+#kpi .v{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+#kpi .v small{font-size:17px;font-weight:400;color:#5b6478;margin-left:4px}
+#kpi .d{font-size:15.5px;color:#5b6478;margin-top:2px}
+.up{color:#c8102e}.dn{color:#1b64be}
+/* 지도 */
+#mapw{position:absolute;left:400px;top:90px;width:640px;height:790px}
+#subnav{display:flex;gap:6px;margin-bottom:6px}
+#subnav button{font:16px "맑은 고딕",sans-serif;padding:6px 14px;border:1px solid #1a2b4c;background:#fff;color:#1a2b4c;cursor:pointer}
+#subnav button.on{background:#1a2b4c;color:#fff}
+#map{width:640px;height:640px;display:block}
+#map path{stroke:#fff;stroke-width:1.2;cursor:pointer;transition:fill .5s}
+#map path:hover{stroke:#141c2e;stroke-width:2}
+#map path.on{stroke:#141c2e;stroke-width:3}
+#map text{font-size:15px;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px;fill:#141c2e}
+#map text.v{font-size:13.5px;font-weight:700}
+#leg{display:flex;align-items:center;gap:8px;font-size:14px;color:#5b6478;margin-top:4px}
+#leg i{width:34px;height:12px;display:inline-block}
+.mt{font-size:19px;font-weight:700;margin-bottom:2px}
+/* 오른쪽 */
+#side{position:absolute;left:1070px;top:92px;width:502px}
+.blk{margin-bottom:16px}.blk h3{font-size:18px;margin-bottom:4px;display:flex;align-items:baseline;gap:8px}.blk h3 small{font-size:14px;font-weight:400;color:#5b6478}
+svg.ch{display:block;width:502px;height:190px}
+svg.ch text{font-size:13px;fill:#5b6478}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:400;color:#5b6478;border-bottom:2px solid #141c2e;padding:4px 4px;font-size:14px}
+td{padding:5px 4px;border-bottom:1px solid #e1e5ee}tr.pick{cursor:pointer}tr.pick:hover td{background:#eef1f7}tr.pick.on td{background:#fde8e9;font-weight:700}td.r,th.r{text-align:right}
+footer{position:absolute;left:28px;bottom:10px;font-size:12.5px;color:#7a8296}
+/* ── 첫 화면 (경제 채널 오프닝) ── */
+#intro{position:absolute;inset:0;z-index:20;background:#fff;overflow:hidden;color:#141c2e;cursor:pointer;
+  background-image:linear-gradient(#eef1f6 1px,transparent 1px),linear-gradient(90deg,#eef1f6 1px,transparent 1px);background-size:40px 40px}
+#intro.out{animation:iout .7s cubic-bezier(.7,0,.3,1) forwards}@keyframes iout{to{clip-path:inset(0 0 100% 0)}}
+#intro .rl{position:absolute;left:0;top:0;height:6px;background:#d6202b;animation:wd 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes wd{from{width:0}to{width:100%}}
+#intro .org{position:absolute;left:96px;top:120px;font-size:22px;letter-spacing:.16em;color:#d6202b;font-weight:700;animation:sl .9s .5s both}
+#intro h2{position:absolute;left:88px;top:158px;font-size:104px;font-weight:800;letter-spacing:-.045em;line-height:1.1;white-space:nowrap;color:#1a2b4c}
+#intro h2 span{display:inline-block;animation:up .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.8s + var(--i)*90ms)}
+@keyframes up{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}@keyframes sl{from{transform:translateX(-50px);opacity:0}to{transform:none;opacity:1}}
+#intro .no{position:absolute;left:96px;top:300px;display:flex;gap:0;font-size:26px;font-weight:700;animation:sl .8s 2s both}
+#intro .no b{background:#1a2b4c;color:#fff;padding:6px 16px}#intro .no span{border:2px solid #1a2b4c;border-left:0;padding:4px 16px;color:#1a2b4c}
+#intro svg{position:absolute;right:40px;top:90px;width:640px;height:640px}
+#intro svg path{fill:#eef1f6;stroke:#9aa6bf;stroke-width:1.2;transition:fill .5s}
+#intro svg path.lit{animation:lit 1.2s ease-out both}@keyframes lit{0%{fill:#d6202b}100%{fill:#c9d3e6}}
+#intro svg path.all{fill:#1a2b4c;transition:fill 1.8s}
+#intro svg text{font-size:15px;text-anchor:middle;fill:#1a2b4c;opacity:0;transition:opacity 1.2s}#intro svg.done text{opacity:1;fill:#fff}#intro svg.done text.ul{fill:#1a2b4c;font-weight:700}
+#intro .kp{position:absolute;left:96px;top:410px;width:740px;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+#intro .kp div{border-top:3px solid #1a2b4c;padding-top:8px;opacity:0;animation:fin .7s both;animation-delay:calc(2.6s + var(--i)*.45s)}
+@keyframes fin{to{opacity:1}}
+#intro .kp small{display:block;font-size:20px;color:#5b6478}
+#intro .kp .odo{font-size:52px;font-weight:800;letter-spacing:-.03em;color:#141c2e;display:flex;align-items:flex-end;height:64px;overflow:hidden;line-height:64px}
+#intro .odo i{font-style:normal;display:inline-block;height:64px;overflow:hidden}#intro .odo i em{display:block;font-style:normal;transition:transform 2.8s cubic-bezier(.2,.8,.2,1)}
+#intro .odo u{text-decoration:none;font-size:24px;font-weight:400;color:#5b6478;margin-left:6px;line-height:44px}
+#intro .tick{position:absolute;left:0;right:0;bottom:0;height:56px;background:#1a2b4c;color:#fff;display:flex;align-items:center;overflow:hidden;font-size:21px}
+#intro .tick b{background:#d6202b;height:56px;display:flex;align-items:center;padding:0 22px;flex:none;z-index:1}
+#intro .tick div{display:flex;white-space:nowrap;animation:tk 45s linear infinite}#intro .tick div span{padding-left:60px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#intro .go{position:absolute;right:40px;bottom:76px;font-size:22px;font-weight:700;color:#d6202b;animation:bl 1.3s steps(1) infinite 6s;opacity:0}
+@keyframes bl{0%{opacity:1}50%{opacity:0}}
+.noi #intro{display:none}
+#stage.in>header,#stage.in #kpi,#stage.in #mapw,#stage.in #side{animation:rin .6s both}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#replay{font:14px "맑은 고딕",sans-serif;background:#fff;color:#1a2b4c;border:1px solid #1a2b4c;padding:5px 10px;cursor:pointer}
+#tip{position:fixed;pointer-events:none;background:#141c2e;color:#fff;font-size:14px;padding:5px 9px;display:none;z-index:9}
+</style></head><body>
+<div id="stage">
+<div id="intro"><div class="rl"></div><div class="org">경상북도 토지정보과</div><h2 id="ih"></h2><div class="no"><b id="iho"></b><span id="ino"></span></div>
+<div class="kp" id="ikp"></div><svg id="isvg" viewBox="185 25 1010 850"></svg>
+<div class="go">아무 곳이나 클릭하세요 ▶</div><div class="tick"><b>경북 부동산</b><div id="itk"></div></div></div>
+<header><h1>경북 부동산 통계<small id="ymk"></small></h1>
+  <nav id="tabs"><button data-t="all" class="on">한눈에</button><button data-t="land">땅</button><button data-t="house">집</button><button data-t="rent">전월세</button></nav>
+  <div class="sel"><span>보는 곳</span><b id="selN">경북 전체</b><button id="reset">경북 전체로</button><button id="replay">▶ 첫 화면</button></div></header>
+<div id="kpi"></div>
+<div id="mapw"><div class="mt" id="mt"></div><div id="subnav"></div><svg id="map" viewBox="185 25 1010 850"></svg><div id="leg"></div></div>
+<div id="side"></div>
+<footer>자료 : 한국부동산원(전국지가변동률조사·부동산거래현황·전국주택가격동향조사), 국토교통부(아파트 매매·전월세 실거래가 공개 자료) · 공개 자료를 가공한 것으로 공식 통계와 다를 수 있음 · 실거래는 신고 기한(30일) 때문에 최근 달이 늘어날 수 있음</footer>
+</div>
+<div id="tip"></div>
+<script>
+var D=%DATA%,M=%MAP%;
+(function(){
+var $=function(i){return document.getElementById(i)},st=$('stage'),SN='http://www.w3.org/2000/svg';
+function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+k+')'}addEventListener('resize',fit);fit();
+function ymk(m){return m.slice(0,4)+'년 '+(+m.slice(4))+'월'}
+function sl(m){return m.slice(2,4)+'.'+m.slice(4)}
+function f0(v){return v==null?'-':Math.round(v).toLocaleString('ko-KR')}
+function sg(v,d,u){if(v==null)return '-';var s=v.toFixed(d);return (v>0?'+':'')+s+(u||'%')}
+function cls(v){return v>0?'up':v<0?'dn':''}
+function chg(v,u,d){return '<span class="'+cls(v)+'">'+sg(v,d==null?1:d,u)+'</span>'}
+$('ymk').textContent=ymk(D.ym)+' 기준';
+var tab='all',sel=null,sub=0;
+// ── 지역 값 꺼내기 ──
+function X(k,n){var o=D[k];if(!o)return null;return n?(o.sg||{})[n]:o['경북']}
+// ── 지도 ──
+var map=$('map'),P={};
+M.sgg.forEach(function(o){var p=document.createElementNS(SN,'path');p.setAttribute('d',o.d);map.appendChild(p);
+  p.addEventListener('click',function(){sel=sel===o.n?null:o.n;draw()});
+  p.addEventListener('mousemove',function(e){tip(e,o.n+' · '+(cur.lab(o.n)))});p.addEventListener('mouseleave',function(){$('tip').style.display='none'});P[o.n]={p:p,o:o}});
+M.sgg.forEach(function(o){var t=document.createElementNS(SN,'text');t.setAttribute('x',o.lx);t.setAttribute('y',o.ly-4);t.textContent=o.n.replace(/(시|군)$/,'');map.appendChild(t);P[o.n].t=t;
+  var v=document.createElementNS(SN,'text');v.setAttribute('x',o.lx);v.setAttribute('y',o.ly+13);v.setAttribute('class','v');map.appendChild(v);P[o.n].v=v});
+function tip(e,s){var t=$('tip');t.textContent=s;t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+10)+'px'}
+// 색 : 증감은 빨강·파랑, 건수는 초록
+function div_old(v,mx){if(v==null)return '#e6e9f0';var a=Math.min(1,Math.abs(v)/mx);return v>=0?mix('#fbe3e3','#c8102e',a):mix('#e1ebf7','#1b64be',a)}
+
+function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=function(s){return Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t)};return 'rgb('+r(16)+','+r(8)+','+r(0)+')'}
+// ── 그래프 (꺾은선 · 막대) ──
+function chart(lab,ser,opt){opt=opt||{};var W=502,H=190,l=48,r=14,t=26,b=26,s=document.createElementNS(SN,'svg');s.setAttribute('class','ch');s.setAttribute('viewBox','0 0 '+W+' '+H);
+  var all=[].concat.apply([],ser.map(function(x){return x.base?x.v.map(function(v,i){return v+x.base[i]}):x.v})).filter(function(v){return v!=null}),mn=opt.zero?0:Math.min.apply(null,all),mx=Math.max.apply(null,all);if(mn===mx){mn-=1;mx+=1}
+  var pad=(mx-mn)*.12;if(!opt.zero)mn-=pad;mx+=pad;var n=lab.length,X=function(i){return l+(W-l-r)*(opt.bar?(i+.5)/n:i/(n-1))},Y=function(v){return t+(H-t-b)*(1-(v-mn)/(mx-mn))};
+  var h='';for(var g=0;g<=3;g++){var v=mn+(mx-mn)*g/3;h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3e7ef"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(opt.fmt?opt.fmt(v):v.toFixed(opt.d||0))+'</text>'}
+  for(var i=0;i<n;i+=Math.ceil(n/8))h+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+sl(lab[i])+'</text>';
+  h+='<text x="'+X(n-1)+'" y="'+(H-6)+'" text-anchor="middle" font-weight="700" fill="#141c2e">'+sl(lab[n-1])+'</text>';
+  ser.forEach(function(x,k){if(x.bar){var bw=(W-l-r)/n*.62,acc=x.base||null;x.v.forEach(function(v,i){if(v==null)return;var y0=acc?Y(acc[i]):Y(0),y1=acc?Y(acc[i]+v):Y(v);h+='<rect x="'+(X(i)-bw/2)+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(0,y0-y1)+'" fill="'+(i===n-1&&!x.flat?x.hot||x.c:x.c)+'"><title>'+sl(lab[i])+' '+(opt.fmt?opt.fmt(v):v)+'</title></rect>'})}
+    else{var d=x.v.map(function(v,i){return v==null?'':(i&&x.v[i-1]!=null?'L':'M')+X(i)+','+Y(v)}).join('');h+='<path d="'+d+'" fill="none" stroke="'+x.c+'" stroke-width="'+(x.w||2.5)+'"/>';
+      var li=x.v.length-1;h+='<circle cx="'+X(li)+'" cy="'+Y(x.v[li])+'" r="4" fill="'+x.c+'"/>'}});
+  var lx=l;ser.forEach(function(x){h+='<rect x="'+lx+'" y="6" width="14" height="'+(x.bar?12:4)+'" y2="0" fill="'+x.c+'" transform="translate(0,'+(x.bar?0:4)+')"/><text x="'+(lx+19)+'" y="17">'+x.n+'</text>';lx+=34+x.n.length*14});
+  s.innerHTML=h;return s}
+function blk(title,sub,el){var d=document.createElement('div');d.className='blk';d.innerHTML='<h3>'+title+(sub?' <small>'+sub+'</small>':'')+'</h3>';if(typeof el==='string')d.insertAdjacentHTML('beforeend',el);else d.appendChild(el);return d}
+function tbl(head,rows,right){return '<table><tr>'+head.map(function(h,i){return '<th class="'+(right.indexOf(i)>=0?'r':'')+'">'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){var n=r.filter(function(c){return D.sg.indexOf(c)>=0})[0];return '<tr'+(n?' class="pick'+(n===sel?' on':'')+'" data-n="'+n+'"':'')+'>'+r.map(function(c,i){return '<td class="'+(right.indexOf(i)>=0?'r':'')+'">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function top5(get,fmt,h){var a=D.sg.map(function(n){return [n,get(n)]}).filter(function(x){return x[1]!=null}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);return tbl(['순위','시군',h],a.map(function(x,i){return [i+1,x[0],fmt(x[1])]}),[2])}
+function k(t,v,u,d){return '<div class="k"><div class="t">'+t+'</div><div class="v">'+v+'<small>'+(u||'')+'</small></div><div class="d">'+(d||'')+'</div></div>'}
+var RG=[0,1],MD=0;function div(v){return seq(v)}
+function amt(v){return v==null?0:v>=MD?(RG[1]>MD?(v-MD)/(RG[1]-MD):0):(MD>RG[0]?(MD-v)/(MD-RG[0]):0)}
+function seq(v){if(v==null)return '#e6e9f0';var a=Math.min(1,amt(v));return v>=MD?mix('#f6f6f8','#d6202b',.1+.9*a):mix('#f6f6f8','#1f5fbf',.1+.9*a)}
+// ── 지도 보기 종류 ──
+var VIEWS={
+ all:[{n:'지가변동률',f:function(n){var x=X('land',n);return x?x.m:null},c:function(v){return div(v,.08)},lab:function(n){return sg(this.f(n),3)},leg:'div'}],
+ land:[{n:'지가변동률',f:function(n){var x=X('land',n);return x?x.m:null},c:function(v){return div(v,.08)},lab:function(n){return sg(this.f(n),3)},leg:'div'},
+       {n:'토지 거래량',f:function(n){var x=X('tx',n);return x?x.v:null},c:function(v){return seq(v,1000)},lab:function(n){return f0(this.f(n))+'필지'},leg:'seq'},
+       {n:'토지 거래 전월 대비',f:function(n){var x=X('tx',n);return x?x.m:null},c:function(v){return div(v,50)},lab:function(n){return sg(this.f(n),1)},leg:'div'}],
+ house:[{n:'주택 매매 거래량',f:function(n){var x=X('house',n);return x?x.v:null},c:function(v){return seq(v,550)},lab:function(n){return f0(this.f(n))+'호'},leg:'seq'},
+        {n:'아파트 매매 실거래',f:function(n){var x=D.apt.sg[n];return x?x.n:null},c:function(v){return seq(v,450)},lab:function(n){return f0(this.f(n))+'건'},leg:'seq'},
+        {n:'아파트 3.3㎡당 중위가',f:function(n){var x=D.apt.sg[n];return x&&x.n>=5?x.med:null},c:function(v){return seq(v,1100)},lab:function(n){var v=this.f(n);return v==null?'5건 미만':f0(v)+'만'},leg:'seq'}],
+ rent:[{n:'아파트 전월세 계약',f:function(n){var x=D.rent.sg[n];return x?x.n:null},c:function(v){return seq(v,700)},lab:function(n){return f0(this.f(n))+'건'},leg:'seq'},
+       {n:'전세 비중',f:function(n){var x=D.rent.sg[n];return x&&x.n>=5?x.jr:null},c:function(v){return seq(v)},lab:function(n){var v=this.f(n);return v==null?'-':v.toFixed(1)+'%'},leg:'jr'}]};
+var cur;
+function drawMap(){var V=VIEWS[tab];cur=V[sub]||V[0];var vs=D.sg.map(function(n){return cur.f(n)}).filter(function(v){return v!=null});RG=[Math.min.apply(null,vs),Math.max.apply(null,vs)];var so=vs.slice().sort(function(a,b){return a-b}),h=so.length>>1;MD=so.length%2?so[h]:(so[h-1]+so[h])/2;$('mt').textContent=cur.n+' · '+ymk(D.ym);
+  $('subnav').innerHTML=V.length>1?V.map(function(v,i){return '<button class="'+(i===sub?'on':'')+'" data-i="'+i+'">'+v.n+'</button>'}).join(''):'';
+  [].forEach.call($('subnav').children,function(b){b.onclick=function(){sub=+b.dataset.i;draw()}});
+  D.sg.forEach(function(n){var q=P[n];if(!q)return;var v=cur.f(n);q.p.style.fill=cur.c(v);var dk=v!=null&&n!=='울릉군'&&amt(v)>.6;q.t.style.fill=q.v.style.fill=dk?'#fff':'#141c2e';q.t.style.stroke=q.v.style.stroke=dk?'rgba(20,28,46,.6)':'rgba(255,255,255,.85)';q.p.classList.toggle('on',n===sel);q.v.textContent=v==null?'':cur.lab(n).replace(/필지|호|건|만$/,'')});
+  $('leg').innerHTML='경북 중간보다 낮음 <i style="width:90px;background:linear-gradient(90deg,#1f5fbf,#f6f6f8,#d6202b)"></i> 경북 중간보다 높음 <span style="margin-left:10px">색은 22개 시군 안에서의 위치 · 값은 지도 위 숫자</span>'}
+// ── 화면 ──
+function draw(){var N=sel,nm=N||'경북';$('selN').textContent=N||'경북 전체';drawMap();var K=$('kpi'),S=$('side');S.innerHTML='';var h='';
+  var ld=X('land',N),tx=X('tx',N),pu=X('pure',N),ho=X('house',N),ap=N?D.apt.sg[N]:{n:D.apt.now.n,p:D.apt.prev.n,med:D.apt.now.med},rt=N?D.rent.sg[N]:{n:D.rent.now.n,p:D.rent.prev.n,jr:D.rent.now.jr};
+  function mm(a,b){return b?((a-b)/b*100):null}
+  if(tab==='all'){
+    h+=k('지가변동률',sg(ld.m,3,''),'%','올해 누계 '+chg(ld.c,'%',3));
+    h+=k('토지 거래',f0(tx.v),'필지','전월 대비 '+chg(tx.m));
+    h+=k('주택 매매',f0(ho.v),'호','전월 대비 '+chg(ho.m));
+    h+=k('아파트 매매 실거래',f0(ap.n),'건','전월 대비 '+chg(mm(ap.n,ap.p)));
+    h+=k('아파트 전월세',f0(rt.n),'건','전월 대비 '+chg(mm(rt.n,rt.p)));
+    var s1=[{n:nm,v:ld.s,c:'#c8102e'}];if(N)s1.push({n:'경북',v:D.land['경북'].s,c:'#8b93a7',w:2});s1.push({n:'전국',v:D.land['전국'].s,c:'#c3c9d6',w:2});
+    S.appendChild(blk('지가변동률 추이','24개월 · %',chart(D.land.ms,s1,{d:2})));
+    S.appendChild(blk('토지 거래량 추이','24개월 · 필지',chart(D.yms,[{n:nm,v:tx.s,c:'#b7c3da',hot:'#1a2b4c',bar:1}],{bar:1,zero:1,fmt:f0})));
+    S.appendChild(blk('지가 상승률 높은 시군','전월 대비 · %',top5(function(n){return D.land.sg[n].m},function(v){return sg(v,3)},'변동률')))}
+  else if(tab==='land'){
+    h+=k('지가변동률',sg(ld.m,3,''),'%','올해 누계 '+chg(ld.c,'%',3));
+    h+=k('토지 거래',f0(tx.v),'필지','전월 대비 '+chg(tx.m)+' · 전년 동월 대비 '+chg(tx.y));
+    h+=k('순수 토지 거래',f0(pu.v),'필지','전월 대비 '+chg(pu.m)+' · 전년 동월 대비 '+chg(pu.y));
+    h+=k('순수 토지 비중',(pu.v/tx.v*100).toFixed(1),'%','토지 거래 중 건축물 없는 토지');
+    S.appendChild(blk('토지 거래량 · 순수 토지','24개월 · 필지',chart(D.yms,[{n:'토지 거래',v:tx.s,c:'#b7c3da',hot:'#1a2b4c',bar:1},{n:'순수 토지',v:pu.s,c:'#c8102e',w:2}],{bar:1,zero:1,fmt:f0})));
+    var s1=[{n:nm,v:ld.s,c:'#c8102e'}];if(N)s1.push({n:'경북',v:D.land['경북'].s,c:'#8b93a7',w:2});
+    S.appendChild(blk('지가변동률 추이','24개월 · %',chart(D.land.ms,s1,{d:2})));
+    S.appendChild(blk('토지 거래가 많이 늘어난 시군','전월 대비',top5(function(n){return D.tx.sg[n].v>=30?D.tx.sg[n].m:null},function(v){return sg(v,1)},'증감률')))}
+  else if(tab==='house'){
+    h+=k('주택 매매 (모든 주택)',f0(ho.v),'호','전월 대비 '+chg(ho.m)+' · 전년 동월 대비 '+chg(ho.y));
+    h+=k('아파트 매매 실거래',f0(ap.n),'건','전월 대비 '+chg(mm(ap.n,ap.p)));
+    h+=k('아파트 3.3㎡당 중위가',ap.n>=5?f0(ap.med):'-','만 원',ap.n>=5?'':'거래 5건 미만');
+    var ix=D.idx['경북'];h+=k('아파트 매매가격지수 (경북)',ix.v.toFixed(2),'','전월 대비 '+chg(ix.m,'%',2)+' · 올해 '+chg(ix.c,'%',2));
+    S.appendChild(blk('주택 매매 거래량','24개월 · 호',chart(D.yms,[{n:nm,v:ho.s,c:'#b7c3da',hot:'#1a2b4c',bar:1}],{bar:1,zero:1,fmt:f0})));
+    S.appendChild(blk(N?'아파트 매매 실거래 건수':'아파트 3.3㎡당 중위가',N?'24개월 · 건':'24개월 · 만 원',N?chart(D.apt.yms,[{n:N,v:ap.s||[],c:'#b7c3da',hot:'#1a2b4c',bar:1}],{bar:1,zero:1,fmt:f0}):chart(D.apt.yms,[{n:'경북',v:D.apt.med,c:'#1a2b4c'}],{fmt:f0})));
+    var hi=D.apt.high.filter(function(x){return !N||x[0]===N});
+    S.appendChild(blk('금액이 높은 아파트 매매',ymk(D.ym),hi.length?tbl(['시군','단지','전용','금액'],hi.slice(0,5).map(function(x){return [x[0],x[2],x[3]+'㎡',(x[5]/10000).toFixed(1).replace('.0','')+'억']}),[2,3]):'<p style="color:#5b6478;padding:8px 0">이 시군은 상위 5건에 없어요</p>'))}
+  else{
+    h+=k('아파트 전월세 계약',f0(rt.n),'건','전월 대비 '+chg(mm(rt.n,rt.p)));
+    if(!N){h+=k('전세',f0(D.rent.now.j),'건','');h+=k('월세',f0(D.rent.now.w),'건','')}
+    h+=k('전세 비중',rt.jr==null?'-':rt.jr.toFixed(1),'%','계약 중 전세');
+    var R=N&&D.rent.sg[N].s&&D.rent.sg[N].s.length?D.rent.sg[N].s:D.rent.s;S.appendChild(blk(nm+' 아파트 전월세 계약','월별 · 건',chart(D.rent.yms,[{n:'전세',v:R.map(function(x){return x.j}),c:'#1a2b4c',bar:1,flat:1},{n:'월세',v:R.map(function(x){return x.w}),c:'#b7c3da',bar:1,flat:1,base:R.map(function(x){return x.j})}],{bar:1,zero:1,fmt:f0})));
+    var js=[{n:N?N:'경북',v:R.map(function(x){return x.jr}),c:'#c8102e'}];if(N)js.push({n:'경북',v:D.rent.s.map(function(x){return x.jr}),c:'#8b93a7',w:2});
+    S.appendChild(blk('전세 비중','월별 · %',chart(D.rent.yms,js,{d:0})));
+    S.appendChild(blk('전월세 계약이 많은 시군',ymk(D.ym),top5(function(n){return D.rent.sg[n].n},function(v){return f0(v)+'건'},'계약')))}
+  K.innerHTML=h;[].forEach.call(S.querySelectorAll('tr.pick'),function(tr){tr.onclick=function(){sel=sel===tr.dataset.n?null:tr.dataset.n;draw()}})}
+[].forEach.call($('tabs').children,function(b){b.onclick=function(){tab=b.dataset.t;sub=0;[].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});draw()}});
+$('reset').onclick=function(){sel=null;draw()};document.querySelector('header h1').onclick=function(){sel=null;draw()};
+// ── 첫 화면 : 지도 불 켜기 · 숫자 계기판 · 호수 · 흐르는 자막 · 누를 때까지 기다림 ──
+(function(){
+  var HO0='202612';   // 제1호 = 2026년 12월 통계 (2027. 1. 발행)
+  function ho(m){var n=(+m.slice(0,4)-+HO0.slice(0,4))*12+(+m.slice(4)-+HO0.slice(4))+1;return n>=1?'제'+n+'호':'시험판'}
+  $('ih').innerHTML='이달의 경북 부동산'.split('').map(function(c,i){return '<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>'}).join('');
+  $('iho').textContent=ho(D.ym);$('ino').textContent=ymk(D.ym)+' 통계';
+  var svg=$('isvg'),PS=[];M.sgg.forEach(function(o){var p=document.createElementNS(SN,'path');p.setAttribute('d',o.d);svg.appendChild(p);PS.push(p)});
+  M.sgg.forEach(function(o){var t=document.createElementNS(SN,'text');t.setAttribute('x',o.lx);t.setAttribute('y',o.ly+5);t.textContent=o.n.replace(/(시|군)$/,'');if(o.n==='울릉군')t.setAttribute('class','ul');svg.appendChild(t)});
+  var g=D.land['경북'],t=D.tx['경북'],h=D.house['경북'],F=[['지가변동률',(g.m>0?'+':'')+g.m.toFixed(3),'%'],['토지 거래',f0(t.v),'필지'],['주택 매매',f0(h.v),'호']];
+  if(D.rent)F.push(['아파트 전월세',f0(D.rent.now.n),'건']);
+  $('ikp').innerHTML=F.map(function(x,i){return '<div style="--i:'+i+'"><small>'+x[0]+'</small><span class="odo">'+x[1].split('').map(function(c){return /\d/.test(c)?'<i><em data-d="'+c+'">'+'0123456789'.split('').concat('0123456789'.split('')).join('<br>')+'</em></i>':'<i>'+c+'</i>'}).join('')+'<u>'+x[2]+'</u></span></div>'}).join('');
+  var tk=F.map(function(x){return x[0]+' '+x[1]+x[2]}).concat(['22개 시·군 지도와 그래프로 보기','자료 : 한국부동산원 · 국토교통부','공개 자료를 가공한 것으로 공식 통계와 다를 수 있음']).map(function(x){return '<span>'+x+'</span>'}).join('');
+  $('itk').innerHTML=tk+tk;
+  var T=[];function later(f,ms){T.push(setTimeout(f,ms))}
+  function play(){T.forEach(clearTimeout);T=[];svg.classList.remove('done');PS.forEach(function(p){p.classList.remove('lit','all')});
+    [].forEach.call($('ikp').querySelectorAll('em'),function(e){e.style.transition='none';e.style.transform='translateY(0)';void e.offsetWidth;e.style.transition=''});
+    PS.forEach(function(p,i){later(function(){p.classList.add('lit')},1800+i*170)});
+    later(function(){PS.forEach(function(p){p.classList.remove('lit');p.classList.add('all')});svg.classList.add('done')},1800+PS.length*170+900);
+    [].forEach.call($('ikp').querySelectorAll('em'),function(e,j){later(function(){e.style.transform='translateY(-'+(10+(+e.dataset.d))*64+'px)'},2900+j*110)})}
+  var I=$('intro');
+  function leave(){if(st.classList.contains('noi')||I.classList.contains('out'))return;I.classList.add('out');later(function(){st.classList.add('noi','in')},700)}
+  I.addEventListener('click',function(e){e.stopPropagation();leave()});addEventListener('keydown',function(){if(!st.classList.contains('noi'))leave()});
+  $('replay').onclick=function(){st.classList.remove('noi','in');I.classList.remove('out');var c=I.cloneNode(true);I.parentNode.replaceChild(c,I);I=c;svg=$('isvg');PS=[].slice.call(svg.querySelectorAll('path'));I.addEventListener('click',function(e){e.stopPropagation();leave()});play()};
+  play();
+})();
+draw();
+})();
+</script></body></html>
